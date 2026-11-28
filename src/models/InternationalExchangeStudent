@@ -1,4 +1,6 @@
 class InternationalExchangeStudent extends UniversityStudent implements UniversityEntityOperations{
   public String homeUniversity;
-
+  public String visaStatus;
+  Public ArrayList<String> courses;
+  p
 }
