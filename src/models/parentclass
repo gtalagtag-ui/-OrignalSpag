@@ -1,8 +1,8 @@
-public abstract class UniversityEntityOperations{
+public abstract class UniversityStudent{
   private String id;
   private String fullName;
 
-  public UniversityEntityOperations(String id, String fullName){
+  public UniversityStudent(String id, String fullName){
   this.id = id;
   this.fullName = fullName;
 }
