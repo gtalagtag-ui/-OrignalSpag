@@ -11,7 +11,7 @@ public InternationalExchangeStudent(String id, String fullName, String homeUnive
 
   this.homeUniversity = homeUniversity;
   this.visaStatus = visaStatus;
-  this.courses = ArrayList<>();
+  this.courses = new ArrayList<>();
   this.totalUnits=0;
   this.balance=0;
   this.cleared=false;
