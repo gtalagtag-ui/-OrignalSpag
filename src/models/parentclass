@@ -1,1 +1,20 @@
-testing model branch
+public abstract class UniversityEntityOperations{
+  private String id;
+  private String fullName;
+
+  public UniversityEntityOperations(String id, String fullName){
+  this.id = id;
+  this.fullName = fullName;
+}
+
+public String getid(){
+  return id;
+}
+
+public String getfullName(){
+  return fullName;
+}
+
+public void setfullName(String fullName){
+}
+}  
