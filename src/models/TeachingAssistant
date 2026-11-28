@@ -1,0 +1,15 @@
+public TeachingAssistant extends UniversityStudent implements UniversityEntityOperations{
+  private String assignedCourse;
+  private ArrayList<String> enrolledCourses;
+  private int units;
+  private double tuitionBalance;
+  private monthlyStipend;
+  private boolean cleared;
+
+  public TeachingAssistant(String id, String fullName, String assignedCourse){
+  super(id, fullName);
+
+  this.assignedCourse = assignedCourse;
+  this.enrolledCourses = ArrayList<>();
+  }
+}
