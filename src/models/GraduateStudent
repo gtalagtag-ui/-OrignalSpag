@@ -10,7 +10,7 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
     super(id, fullName);
 
     this.thesisTopic = thesisTopic;
-    this.courses = ArrayList<>();
+    this.courses = new ArrayList<>();
     this.totalUnits=0;
     this.balance=0;
     this.researchGrant=0;
