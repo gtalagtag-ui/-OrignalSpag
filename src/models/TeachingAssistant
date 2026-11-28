@@ -10,6 +10,6 @@ public TeachingAssistant extends UniversityStudent implements UniversityEntityOp
   super(id, fullName);
 
   this.assignedCourse = assignedCourse;
-  this.enrolledCourses = ArrayList<>();
+  this.enrolledCourses = new ArrayList<>();
   }
 }
