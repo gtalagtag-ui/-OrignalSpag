@@ -1,10 +1,10 @@
 public class GraduateStudent extends UniversityStudent implements UniversityEntityOperations{
-  private thesisTopic;
+  private String thesisTopic;
   private ArrayList<String> courses;
-  private totalUnits;
-  private balance;
-  private researchGrant;
-  private cleared;
+  private int totalUnits;
+  private double balance;
+  private double researchGrant;
+  private boolean cleared;
 
   public GraduateStudent(String id, String fullName, String thesisTopic){
     super(id, fullName);
