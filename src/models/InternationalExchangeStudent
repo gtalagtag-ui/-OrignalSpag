@@ -1,8 +1,6 @@
 class InternationalExchangeStudent extends UniversityStudent implements UniversityEntityOperations{
   private String homeUniversity;
   private String visaStatus;
-  private ArrayList<String> courses;
-  private int totalUnits;
   private double balance;
   private boolean cleared;
 
@@ -11,14 +9,12 @@ public InternationalExchangeStudent(String id, String fullName, String homeUnive
 
   this.homeUniversity = homeUniversity;
   this.visaStatus = visaStatus;
-  this.courses = new ArrayList<>();
-  this.totalUnits=0;
   this.balance=0;
   this.cleared=false;
 }
  @Override
     public void registerToSystem() {
-        System.out.println("[REG] Exchange Student " + fullName + " from " + homeUniversity + " (Visa: " + visaStatus + ")");
+        System.out.println("[REG] Exchange Student " + getfullName() + " from " + homeUniversity + " (Visa: " + visaStatus + ")");
     }
 
     @Override
@@ -27,9 +23,7 @@ public InternationalExchangeStudent(String id, String fullName, String homeUnive
             System.out.println("[ERROR] Cannot enroll. Visa is not ACTIVE.");
             return;
         }
-        courses.add(courseCode + " (" + units + "u)");
-        totalUnits += units;
-        System.out.println("[ENROLL] Exchange student enrolled in " + courseCode);
+        super.enrollCourse(courseCode, units);
     }
 
     @Override
