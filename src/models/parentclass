@@ -1,11 +1,24 @@
 public abstract class UniversityStudent{
-  private String id;
+  private String id;  //private because of encapsulation, so that other classes cannot change this.
   private String fullName;
-  protected ArrayList<String>
+  protected ArrayList<String>courses = new ArrayList<>(); //protected because of inheritance, so that it can access the child directly
+  protected int totalUnits = 0;
 
   public UniversityStudent(String id, String fullName){
   this.id = id;
   this.fullName = fullName;
+}
+
+public abstract int getMaxUnits();
+
+public void enrollCourse(int courseCode, int units){
+  if(totalUnits + units > getMaxUnits()){
+    System.out.println("[ERROR] Max unit load (" + getMaxUnits + ") exceeded for " + fullName);
+    return;
+  }
+courses.add(courseCode + "(" +units+ "u)");
+totalUnits += units;
+System.out.println ("[ENROLL] Added " +courseCode+ "to" + fullName;
 }
 
 public String getid(){
