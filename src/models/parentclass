@@ -16,5 +16,6 @@ public String getfullName(){
 }
 
 public void setfullName(String fullName){
+  this.fullName = fullName;
 }
 }  
