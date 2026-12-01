@@ -67,4 +67,9 @@ public InternationalExchangeStudent(String id, String fullName, String homeUnive
             System.out.println("[CLEARANCE] HOLD: Check balance or visa status.");
         }
     }
+
+    @Override
+    public void displayRecord() {
+      System.out.println("[EXCHANGE] " + ex.id + " - " + ex.fullName + " (" + ex.homeUniversity + ")");
+    }
 }
