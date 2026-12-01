@@ -35,5 +35,3 @@ public void setfullName(String fullName){
   this.fullName = fullName;
 }
 }  
-
-hello karen
