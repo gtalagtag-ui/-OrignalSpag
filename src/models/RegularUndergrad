@@ -82,8 +82,7 @@ public class RegularUndergrad extends UniversityStudent implements UniversityEnt
 
     @Override
     public void displayRecord() {
-        System.out.println("[UNDERGRAD] " + id + " - " 
-            + fullName + " (" + program + ")");
+        System.out.println("[UNDERGRAD] " + id + " - " + fullName + " (" + program + ")");
     }
 }
 
