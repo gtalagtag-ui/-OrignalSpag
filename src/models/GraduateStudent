@@ -79,6 +79,11 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
             System.out.println("[CLEARANCE] HOLD: Balance remaining PHP " + balance);
         }
     }
+
+    @Override
+    public void displayRecord() {
+      System.out.println("[GRAD] " + id + " - " + fullName + " (Thesis: " + thesisTopic + ")");
+    }
 }
 
 }
