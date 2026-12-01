@@ -1,7 +1,5 @@
 public class GraduateStudent extends UniversityStudent implements UniversityEntityOperations{
   private String thesisTopic;
-  private ArrayList<String> courses;
-  private int totalUnits;
   private double balance;
   private double researchGrant;
   private boolean cleared;
@@ -10,8 +8,6 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
     super(id, fullName);
 
     this.thesisTopic = thesisTopic;
-    this.courses = new ArrayList<>();
-    this.totalUnits=0;
     this.balance=0;
     this.researchGrant=0;
     this.cleared=false;
@@ -19,19 +15,13 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
   }
 @Override
     public void registerToSystem() {
-        System.out.println("[REG] Grad Student " + fullName + " (" + id + ") | Thesis: " + thesisTopic);
+        System.out.println("[REG] Grad Student " + getfullName() + " (" + getid() + ") | Thesis: " + thesisTopic);
     }
 
-    @Override
-    public void enrollCourse(String courseCode, int units) {
-        if (totalUnits + units > 12) {
-            System.out.println("[ERROR] Grad max unit load (12) exceeded for " + fullName);
-            return;
-        }
-        courses.add(courseCode + " (" + units + "u)");
-        totalUnits += units;
-        System.out.println("[ENROLL] Added grad course " + courseCode + " to " + fullName);
-    }
+@Override
+    public int getMaxUnits(){
+      return 12; 
+     }
 
     @Override
     public void dropCourse(String courseCode) {
@@ -68,12 +58,12 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
     @Override
     public void applyScholarshipOrGrant(double flatAmount) {
         this.researchGrant = flatAmount;
-        System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + fullName);
+        System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + getfullName());
     }
 
     @Override
     public void issueTranscriptOrRecord() {
-        System.out.println("=== GRADUATE RECORD: " + fullName + " [" + id + "] ===");
+        System.out.println("=== GRADUATE RECORD: " + getfullName() + " [" + getid() + "] ===");
         System.out.println("Thesis: " + thesisTopic + " | Units: " + totalUnits);
         System.out.println("Courses: " + courses);
         System.out.println("Current Balance: PHP " + balance);
@@ -83,7 +73,7 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
     public void approveClearance() {
         if (balance <= 0) {
             cleared = true;
-            System.out.println("[CLEARANCE] Grad student " + fullName + " is CLEARED.");
+            System.out.println("[CLEARANCE] Grad student " + getfullName() + " is CLEARED.");
         } else {
             cleared = false;
             System.out.println("[CLEARANCE] HOLD: Balance remaining PHP " + balance);
