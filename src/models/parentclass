@@ -1,6 +1,7 @@
 public abstract class UniversityStudent{
   private String id;
   private String fullName;
+  protected ArrayList<String>
 
   public UniversityStudent(String id, String fullName){
   this.id = id;
