@@ -68,7 +68,10 @@ public TeachingAssistant extends UniversityStudent implements UniversityEntityOp
             System.out.println("[CLEARANCE] HOLD: TA owes PHP " + tuitionBalance);
         }
     }
+
+    @Override
+    public void displayRecord() {
+      System.out.println("[TA] " + ta.id + " - " + ta.fullName + " (Assisting: " + ta.assignedCourse + ")");
+    }
 }
 
-
-}
