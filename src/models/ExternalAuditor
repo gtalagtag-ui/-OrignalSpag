@@ -55,4 +55,9 @@ class ExternalAuditor extends UniversityStudent implements UniversityEntityOpera
     public void approveClearance() {
         System.out.println("[CLEARANCE] Library/Campus pass " + (flatFeeBalance <= 0 ? "ACTIVE" : "SUSPENDED"));
     }
+
+  @Override
+      public void displayRecord() {
+          System.out.println("[AUDITOR] " + au.id + " - " + au.fullName + " (" + au.organization + ")");
+      }
 }
