@@ -31,9 +31,9 @@ public String getfullName(){
   return fullName;
 }
 
-public void displayRecord();
-
 public void setfullName(String fullName){
   this.fullName = fullName;
 }
+
+public void displayRecord();
 }  
