@@ -201,13 +201,21 @@ public static void main(String[] args) {
 }
 
 public static UniversityEntityOperations selectEntity() {
-  System.out.print("Enter Record Index (0 to " + (database.size() - 1) + "): ");
-  int idx = Integer.parseInt(scanner.nextLine());
-  if (idx < 0 || idx >= database.size()) {
-      System.out.println("[ERROR] Invalid index.");
+
+    if (database.isEmpty()) {
+      System.out.println("[ERROR] No registered records available.").
       return null;
-  }
-  return database.get(idx);
-}
+    }
+  
+    System.out.print("Enter Record Index (0 to " + (database.size() - 1) + "): ");
+  
+    int idx = Integer.parseInt(scanner.nextLine());
+
+    if (idx < 0 || idx >= database.size()) {
+        System.out.println("[ERROR] Invalid index.");
+        return null;
+    }
+
+    return database.get(idx);
 }
 
