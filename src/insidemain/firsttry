@@ -22,6 +22,10 @@ public static void main(String[] args) {
     System.out.print("Select option: ");
   
     String choice = scanner.nextLine();
+    if(!choice.matches("[0-7]")) {
+    System.out.println("[ERROR] Invalid. Please enter a number from 0 to 7.");
+    continue;
+    }
 
     switch (choice) {
       case "1":
@@ -30,56 +34,63 @@ public static void main(String[] args) {
               System.out.print(i + ": ");
               entity.displayRecord();
         }
-      break;
-        
-      case "2":
-      
-      break;
-    }
- 
-    } else if (choice.equals("2")) {
+      break;        
+      case "2": {
         System.out.print("Type (1=Undergrad, 2=Grad, 3=Exchange, 4=TA, 5=Auditor): ");
         String type = scanner.nextLine();
+        if (!type.matches("[1-5]")) {
+        System.out.print("[ERROR] Invalid. Please enter a number from 1 to 5.");
+        break;
+        }
         System.out.print("Enter ID: ");
         String id = scanner.nextLine();
         System.out.print("Enter Full Name: ");
         String name = scanner.nextLine();
-  
-        if (type.equals("1")) {
-            System.out.print("Enter Degree Program: ");
-            String prog = scanner.nextLine();
-            RegularUndergrad u = new RegularUndergrad(id, name, prog);
-            u.registerToSystem();
-            database.add(u);
-        } else if (type.equals("2")) {
-            System.out.print("Enter Thesis Topic: ");
-            String topic = scanner.nextLine();
-            GraduateStudent g = new GraduateStudent(id, name, topic);
-            g.registerToSystem();
-            database.add(g);
-        } else if (type.equals("3")) {
-            System.out.print("Enter Home University: ");
-            String uni = scanner.nextLine();
-            System.out.print("Enter Visa Status (ACTIVE/EXPIRED): ");
-            String visa = scanner.nextLine();
-            InternationalExchangeStudent ex = new InternationalExchangeStudent(id, name, uni, visa);
-            ex.registerToSystem();
-            database.add(ex);
-        } else if (type.equals("4")) {
-            System.out.print("Enter Assigned Course to Assist: ");
-            String course = scanner.nextLine();
-            TeachingAssistant ta = new TeachingAssistant(id, name, course);
-            ta.registerToSystem();
-            database.add(ta);
-        } else if (type.equals("5")) {
-            System.out.print("Enter External Organization: ");
-            String org = scanner.nextLine();
-            ExternalAuditor au = new ExternalAuditor(id, name, org);
-            au.registerToSystem();
-            database.add(au);
-        } else {
-            System.out.println("[ERROR] Unknown type.");
-        }
+        UniversityEntityOperations entity = null;  //to hold five entity objects
+
+            switch(type) {
+                case "1":
+                  System.out.print("Enter Degree Program: ");
+                  String prog = scanner.nextLine();
+                  entity = new RegularUndergrad(id, name, prog);
+                  break;
+                case "2":
+                  System.out.print("Enter Thesis Topic: ");
+                  String topic = scanner.nextLine();
+                  entity = new GraduateStudent(id, name, topic);
+                  break;
+                case "3":
+                  System.out.print("Enter Home University: ");
+                  String uni = scanner.nextLine();
+                  System.out.print("Enter Visa Status (ACTIVE/EXPIRED): ");
+                  String visa = scanner.nextLine();
+                  entity = new InternationalExchangeStudent(id, name, uni, visa);
+                  break;
+                case "4":
+                  System.out.print("Enter Assigned Course to Assist: ");
+                  String course = scanner.nextLine();
+                  entity = new TeachingAssistant(id, name, course);
+                  break;
+                case "5":
+                  System.out.print("Enter External Organization: ");
+                  String org = scanner.nextLine();
+                  entity = new ExternalAuditor(id, name, org);
+                  break;
+                default:
+                  System.out.println("[ERROR] Unknown type.");
+                  break;
+            }
+                if (entity != null) {         //check if an object is created b4 adding to database
+                entity.registerToSystem();
+                database.add(entity);
+            }
+      break;
+    }
+
+    case "3": {
+
+}
+
     } else if (choice.equals("3")) {
         UniversityEntityOperations entity = selectEntity();
         if (entity != null) {
