@@ -28,7 +28,13 @@ public static void main(String[] args) {
     }
 
     switch (choice) {
+
       case "1": {
+        if (database.isEmpty()) {
+            System.out.println("[INFO] No registered records found.");
+            break;
+        }
+  
         for (int i = 0; i < database.size(); i++) {
               UniversityEntityOperations entity = database.get(i);
               System.out.print(i + ": ");
@@ -36,17 +42,29 @@ public static void main(String[] args) {
         }
       break;       
     }
+
       case "2": {
         System.out.print("Type (1=Undergrad, 2=Grad, 3=Exchange, 4=TA, 5=Auditor): ");
         String type = scanner.nextLine();
+
         if (!type.matches("[1-5]")) {
-        System.out.print("[ERROR] Invalid. Please enter a number from 1 to 5.");
-        break;
+          System.out.print("[ERROR] Invalid. Please enter a number from 1 to 5.");
+          break;
         }
+
         System.out.print("Enter ID: ");
         String id = scanner.nextLine();
+
         System.out.print("Enter Full Name: ");
         String name = scanner.nextLine();
+
+        /* if (id.trim().isEmpty() || name.trim().isEmpty()) {
+                    System.out.println("[ERROR] ID and Full Name cannot be empty.");
+                    break;
+                }
+        */
+        // to be reviewed
+
         UniversityEntityOperations entity = null;  //to hold five entity objects
 
             switch(type) {
@@ -55,11 +73,13 @@ public static void main(String[] args) {
                   String prog = scanner.nextLine();
                   entity = new RegularUndergrad(id, name, prog);
                   break;
+
                 case "2":
                   System.out.print("Enter Thesis Topic: ");
                   String topic = scanner.nextLine();
                   entity = new GraduateStudent(id, name, topic);
                   break;
+
                 case "3":
                   System.out.print("Enter Home University: ");
                   String uni = scanner.nextLine();
@@ -67,40 +87,52 @@ public static void main(String[] args) {
                   String visa = scanner.nextLine();
                   entity = new InternationalExchangeStudent(id, name, uni, visa);
                   break;
+
                 case "4":
                   System.out.print("Enter Assigned Course to Assist: ");
                   String course = scanner.nextLine();
                   entity = new TeachingAssistant(id, name, course);
                   break;
+
                 case "5":
                   System.out.print("Enter External Organization: ");
                   String org = scanner.nextLine();
                   entity = new ExternalAuditor(id, name, org);
                   break;
+
                 default:
                   System.out.println("[ERROR] Unknown type.");
                   break;
               }
-                if (entity != null) {         //check if an object is created b4 adding to database
-                entity.registerToSystem();
-                database.add(entity);
-              }
+            if (entity != null) {         //check if an object is created b4 adding to database
+            entity.registerToSystem();
+            database.add(entity);
+          }
         break;
       }
 
     case "3": {
+         UniversityEntityOperations entity = selectEntity();
 
-    }
-
-    } else if (choice.equals("3")) {
-        UniversityEntityOperations entity = selectEntity();
-        if (entity != null) {
+         if (entity != null) {
             System.out.print("Course Code (e.g., IT202): ");
             String code = scanner.nextLine();
             System.out.print("Units: ");
             int units = Integer.parseInt(scanner.nextLine());
+
+            if (units <= 0) {
+              System.out.println("[ERROR] Units must be positive.");
+              break;
+            }
             entity.enrollCourse(code, units);
-        }
+      break;
+    }
+
+    case "4": {
+       UniversityEntityOperations entity = selectEntity();
+    }
+
+
     } else if (choice.equals("4")) {
         UniversityEntityOperations entity = selectEntity();
         if (entity != null) {
