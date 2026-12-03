@@ -28,13 +28,14 @@ public static void main(String[] args) {
     }
 
     switch (choice) {
-      case "1":
+      case "1": {
         for (int i = 0; i < database.size(); i++) {
               UniversityEntityOperations entity = database.get(i);
               System.out.print(i + ": ");
               entity.displayRecord();
         }
-      break;        
+      break;       
+    }
       case "2": {
         System.out.print("Type (1=Undergrad, 2=Grad, 3=Exchange, 4=TA, 5=Auditor): ");
         String type = scanner.nextLine();
@@ -79,17 +80,17 @@ public static void main(String[] args) {
                 default:
                   System.out.println("[ERROR] Unknown type.");
                   break;
-            }
+              }
                 if (entity != null) {         //check if an object is created b4 adding to database
                 entity.registerToSystem();
                 database.add(entity);
-            }
-      break;
-    }
+              }
+        break;
+      }
 
     case "3": {
 
-}
+    }
 
     } else if (choice.equals("3")) {
         UniversityEntityOperations entity = selectEntity();
