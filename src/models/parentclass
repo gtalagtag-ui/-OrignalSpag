@@ -37,3 +37,6 @@ public void setfullName(String fullName){
 
 public void displayRecord();
 }  
+
+//check balance method if applicable to be in the parent class
+//check cleared method if applicable to be in the parent class
