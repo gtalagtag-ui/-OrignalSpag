@@ -82,8 +82,7 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
 
   @Override
   public void displayRecord() {
-    System.out.println("[GRAD] " + id + " - " + fullName + " (Thesis: " + thesisTopic + ")");
+    System.out.println("[GRAD] " + getid() + " - " + getfullName() + " (Thesis: " + thesisTopic + ")");
   }
 
 }
-
