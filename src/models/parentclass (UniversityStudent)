@@ -9,9 +9,7 @@ public abstract class UniversityStudent{
   this.fullName = fullName;
   }
 
-  public int getMaxUnits(){
-    return maxValue;
-  }
+  public abstract int getMaxUnits();
 
   public void enrollCourse(int courseCode, int units){
     if(totalUnits + units > getMaxUnits()){
