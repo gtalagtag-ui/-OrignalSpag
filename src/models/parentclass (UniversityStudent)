@@ -7,35 +7,34 @@ public abstract class UniversityStudent{
   public UniversityStudent(String id, String fullName){
   this.id = id;
   this.fullName = fullName;
-}
-
-public int getMaxUnits(){
-  return maxValue;
-}
-
-public void enrollCourse(int courseCode, int units){
-  if(totalUnits + units > getMaxUnits()){
-    System.out.println("[ERROR] Max unit load (" + getMaxUnits + ") exceeded for " + fullName);
-    return;
   }
-courses.add(courseCode + "(" +units+ "u)");
-totalUnits += units;
-System.out.println ("[ENROLL] Added " +courseCode+ "to" + fullName;
-}
 
-public String getid(){
-  return id;
-}
+  public int getMaxUnits(){
+    return maxValue;
+  }
 
-public String getfullName(){
-  return fullName;
-}
+  public void enrollCourse(int courseCode, int units){
+    if(totalUnits + units > getMaxUnits()){
+      System.out.println("[ERROR] Max unit load (" + getMaxUnits + ") exceeded for " + fullName);
+      return;
+    }
+    courses.add(courseCode + "(" +units+ "u)");
+    totalUnits += units;
+    System.out.println ("[ENROLL] Added " +courseCode+ "to" + fullName);
+    }
 
-public void setfullName(String fullName){
-  this.fullName = fullName;
-}
+  public String getid(){
+    return id;
+  }
+  
+  public String getfullName(){
+    return fullName;
+  }
 
-public void displayRecord();
+  public void setfullName(String fullName){
+    this.fullName = fullName;
+  }
+
 }  
 
 //check balance method if applicable to be in the parent class
