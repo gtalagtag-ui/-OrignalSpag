@@ -1,1 +1,21 @@
+public interface UniversityEntityOperations {
 
+    // Registration
+    void registerToSystem();
+
+    // Enrollment
+    void enrollCourse(String courseCode, int units);
+    void dropCourse(String courseCode);
+
+    // Billing
+    double calculateTuitionOrStipend();
+    void processPayment(double amount);
+    void applyScholarshipOrGrant(double value);
+
+    // Records and clearance
+    void issueTranscriptOrRecord();
+    void approveClearance();
+
+    // Display
+    void displayRecord();
+}
