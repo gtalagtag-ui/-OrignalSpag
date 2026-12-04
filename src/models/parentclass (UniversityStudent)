@@ -9,6 +9,18 @@ public abstract class UniversityStudent{
   this.fullName = fullName;
   }
 
+  public String getid(){
+    return id;
+  }
+  
+  public String getfullName(){
+    return fullName;
+  }
+
+  public void setfullName(String fullName){
+    this.fullName = fullName;
+  }
+
   public int getMaxUnits() {
     return 24;
   }
@@ -22,19 +34,7 @@ public abstract class UniversityStudent{
     totalUnits += units;
     System.out.println ("[ENROLL] Added " + courseCode + "to" + fullName);
     }
-
-  public String getid(){
-    return id;
-  }
   
-  public String getfullName(){
-    return fullName;
-  }
-
-  public void setfullName(String fullName){
-    this.fullName = fullName;
-  }
-
 }  
 
 //check balance method if applicable to be in the parent class
