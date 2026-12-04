@@ -29,7 +29,7 @@ public class RegularUndergrad extends UniversityStudent implements UniversityEnt
             if (courses.get(i).startsWith(courseCode)) {
                 courses.remove(i);
                 totalUnits -= 3; // Hardcoded assumption
-                System.out.println("[DROP] Dropped " + courseCode + " for " + fullName);
+                System.out.println("[DROP] Dropped " + courseCode + " for " + getfullName());
             return;
             }
         }
@@ -76,13 +76,13 @@ public class RegularUndergrad extends UniversityStudent implements UniversityEnt
             System.out.println("[CLEARANCE] " + getfullName() + " is CLEARED for exams.");
         } else {
             cleared = false;
-            System.out.println("[CLEARANCE] HOLD: " + fullName + " still owes PHP " + balance);
+            System.out.println("[CLEARANCE] HOLD: " + getfullName() + " still owes PHP " + balance);
         }
     }
 
     @Override
     public void displayRecord() {
-        System.out.println("[UNDERGRAD] " + id + " - " + fullName + " (" + program + ")");
+        System.out.println("[UNDERGRAD] " + getid() + " - " + getfullName() + " (" + program + ")");
     }
 
 }
