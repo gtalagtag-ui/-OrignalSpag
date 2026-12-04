@@ -13,7 +13,7 @@ public abstract class UniversityStudent{
     return 24;
   }
 
-  public void enrollCourse(int courseCode, int units){
+  public void enrollCourse(string courseCode, int units){
     if(totalUnits + units > getMaxUnits()){
       System.out.println("[ERROR] Max unit load (" + getMaxUnits + ") exceeded for " + fullName);
       return;
