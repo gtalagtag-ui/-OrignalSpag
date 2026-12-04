@@ -20,7 +20,7 @@ public abstract class UniversityStudent{
     }
     courses.add(courseCode + "(" +units+ "u)");
     totalUnits += units;
-    System.out.println ("[ENROLL] Added " +courseCode+ "to" + fullName);
+    System.out.println ("[ENROLL] Added " + courseCode + "to" + fullName);
     }
 
   public String getid(){
