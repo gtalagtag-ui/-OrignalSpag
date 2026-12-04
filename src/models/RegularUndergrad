@@ -1,26 +1,26 @@
-public class RegularUndergrad extends UniversityStudent implements UniversityEntityOperations{
+public class RegularUndergrad extends UniversityStudent implements UniversityEntityOperations {
     private String program;
     private double balance;
     private double discountRate;
     private boolean cleared;
 
-  public RegularUndergrad(String id, String fullName, String program){
-    super(id, fullName);
-
-    this.program=program;
-    this.balance=0;
-    this.discountRate=0;
-    this.cleared=false;
-  }
+    public RegularUndergrad(String id, String fullName, String program){
+        super(id, fullName);
+        
+        this.program=program;
+        this.balance=0;
+        this.discountRate=0;
+        this.cleared=false;
+    }
 
     @Override
     public void registerToSystem() {
         System.out.println("[REG] Undergrad " + getfullName() + " (" + getid() + ") registered under " + program);
     }
 
-@Override
+    @Override
     public int getMaxUnits(){
-    return 24;
+        return 24;
     }
 
     @Override
@@ -30,7 +30,7 @@ public class RegularUndergrad extends UniversityStudent implements UniversityEnt
                 courses.remove(i);
                 totalUnits -= 3; // Hardcoded assumption
                 System.out.println("[DROP] Dropped " + courseCode + " for " + fullName);
-                return;
+            return;
             }
         }
         System.out.println("[WARN] Course not found.");
@@ -84,5 +84,6 @@ public class RegularUndergrad extends UniversityStudent implements UniversityEnt
     public void displayRecord() {
         System.out.println("[UNDERGRAD] " + id + " - " + fullName + " (" + program + ")");
     }
+
 }
 
