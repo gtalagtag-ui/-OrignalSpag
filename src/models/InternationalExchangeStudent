@@ -36,6 +36,7 @@ public InternationalExchangeStudent(String id, String fullName, String homeUnive
         double foreignStudentSurcharge = 7500.0;
         double gross = adminFee + foreignStudentSurcharge;
         double newbalance = gross - (foreignStudentSurcharge*discountRate);  //
+
         set newbalance();
         return getbalance();
     }
