@@ -1,6 +1,7 @@
 public class RegularUndergrad extends UniversityStudent implements UniversityEntityOperations {
     private String program;
     private double discountRate;
+    private boolean cleared = false;
 
 
     public RegularUndergrad(String id, String fullName, String program){
