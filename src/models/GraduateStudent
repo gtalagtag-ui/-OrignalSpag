@@ -1,16 +1,12 @@
 public class GraduateStudent extends UniversityStudent implements UniversityEntityOperations{
   private String thesisTopic;
-  private double balance;
-  private double researchGrant;
-  private boolean cleared;
+  private double researchGrant = 0.0;
+  private boolean cleared = false;
 
   public GraduateStudent(String id, String fullName, String thesisTopic){
     super(id, fullName);
     
     this.thesisTopic = thesisTopic;
-    this.balance=0;
-    this.researchGrant=0;
-    this.cleared=false;
   }
 
   @Override
@@ -40,10 +36,15 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
     double ratePerUnit = 2800.0;
     double labAndLibraryFee = 6000.0;
     double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
-    balance = gross - researchGrant;
-    if (balance < 0) balance = 0;
-    return balance;
-  }
+    double newbalance = gross - researchGrant;
+    if (balance < 0) {
+    newbalance = 0
+    }
+
+  setbalance(newbalance);
+
+  return getbalance();
+}
 
   @Override
   public void processPayment(double amount) {
@@ -51,7 +52,8 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
       System.out.println("[ERROR] Invalid payment amount.");
       return;
     }
-    balance -= amount;
+  setbalance(getbalance() - amount);  //get current balance and subtract to the amount 
+
     System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + balance);
   }
 
@@ -66,17 +68,17 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
     System.out.println("=== GRADUATE RECORD: " + getfullName() + " [" + getid() + "] ===");
     System.out.println("Thesis: " + thesisTopic + " | Units: " + totalUnits);
     System.out.println("Courses: " + courses);
-    System.out.println("Current Balance: PHP " + balance);
+    System.out.println("Current Balance: PHP " + getbalance());
   }
 
   @Override
   public void approveClearance() {
-    if (balance <= 0) {
+    if (!checkcleared()) {
       cleared = true;
       System.out.println("[CLEARANCE] Grad student " + getfullName() + " is CLEARED.");
     } else {
       cleared = false;
-      System.out.println("[CLEARANCE] HOLD: Balance remaining PHP " + balance);
+      System.out.println("[CLEARANCE] HOLD: Balance remaining PHP " + getbalance());
     }
   }
 
