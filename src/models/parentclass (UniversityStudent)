@@ -1,28 +1,13 @@
 import java.util.ArrayList;
 
 public abstract class UniversityStudent extends GeneralParent{
-
-
   protected ArrayList<String>courses = new ArrayList<>(); //protected because of inheritance, so that it can access the child directly
   protected int totalUnits = 0;
 
   private double balance;
 
   public UniversityStudent(String id, String fullName){    //constructor
-  this.id = id;
-  this.fullName = fullName;
-  }
-
-  public String getid(){
-    return id;
-  }
-  
-  public String getfullName(){
-    return fullName;
-  }
-
-  public void setfullName(String fullName){
-    this.fullName = fullName;
+  super(id, fullName);
   }
 
   public int getMaxUnits() {  //overridable method
@@ -30,7 +15,7 @@ public abstract class UniversityStudent extends GeneralParent{
   }
 
   protected void setbalance(double balance){    //allos to update the balance
-    this.setbalance = balance;
+    this.balance = balance;
   }
 
   public double getbalance(){  //allow other class to access the balance
@@ -43,12 +28,12 @@ public abstract class UniversityStudent extends GeneralParent{
 
   public void enrollCourse(String courseCode, int units){
     if(totalUnits + units > getMaxUnits()){
-      System.out.println("[ERROR] Max unit load (" + getMaxUnits() + ") exceeded for " + fullName);
+      System.out.println("[ERROR] Max unit load (" + getMaxUnits() + ") exceeded for " + getfullName());
       return;
     }
     courses.add(courseCode + "(" +units+ "u)");
     totalUnits += units;
-    System.out.println ("[ENROLL] Added " + courseCode + "to" + fullName);
+    System.out.println ("[ENROLL] Added " + courseCode + "to" + getfullName());
     }
   
 }  
