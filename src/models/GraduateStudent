@@ -5,7 +5,6 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
 
   public GraduateStudent(String id, String fullName, String thesisTopic){
     super(id, fullName);
-    
     this.thesisTopic = thesisTopic;
   }
 
@@ -54,7 +53,7 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
     }
   setbalance(getbalance() - amount);  //get current balance and subtract to the amount 
 
-    System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + balance);
+    System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + getbalance());
   }
 
   @Override
