@@ -1,4 +1,6 @@
-class ExternalAuditor extends UniversityStudent implements UniversityEntityOperations{
+import java.util.ArrayList;
+
+public class ExternalAuditor extends GeneralParent implements UniversityEntityOperations{
   public String Organization;
   public ArrayList<String> auditedCourses;
   public double flatFeeBalance;
