@@ -1,5 +1,5 @@
 public abstract class GeneralParent {
-  private String id;
+  private String id;  //private because of encapsulation, so that other classes cannot change this.
   private String fullName;
 
   public GeneralParent(String id, String fullName){
