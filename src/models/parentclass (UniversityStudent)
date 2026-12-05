@@ -1,11 +1,15 @@
+import java.util.ArrayList;
+
 public abstract class UniversityStudent{
   private String id;  //private because of encapsulation, so that other classes cannot change this.
   private String fullName;
+
   protected ArrayList<String>courses = new ArrayList<>(); //protected because of inheritance, so that it can access the child directly
   protected int totalUnits = 0;
+
   private double balance;
 
-  public UniversityStudent(String id, String fullName){
+  public UniversityStudent(String id, String fullName){    //constructor
   this.id = id;
   this.fullName = fullName;
   }
@@ -26,7 +30,7 @@ public abstract class UniversityStudent{
     return 24;
   }
 
-  protected setbalance(double balance){    //allos to update the balance
+  protected void setbalance(double balance){    //allos to update the balance
     this.setbalance = balance;
   }
 
@@ -34,13 +38,13 @@ public abstract class UniversityStudent{
     return balance;
   }
 
-  protected boolean checkcleared(){  //check if cleared
+  protected boolean checkcleared(){  //check if cleared(kung may balance)
     return balance > 0;
   }
 
-  public void enrollCourse(string courseCode, int units){
+  public void enrollCourse(String courseCode, int units){
     if(totalUnits + units > getMaxUnits()){
-      System.out.println("[ERROR] Max unit load (" + getMaxUnits + ") exceeded for " + fullName);
+      System.out.println("[ERROR] Max unit load (" + getMaxUnits() + ") exceeded for " + fullName);
       return;
     }
     courses.add(courseCode + "(" +units+ "u)");
