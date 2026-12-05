@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public TeachingAssistant extends UniversityStudent implements UniversityEntityOperations {
+public TeachingAssistant extends GenrealParent implements UniversityEntityOperations {
   private String assignedCourse;
   private ArrayList<String> enrolledCourses;
   private int units;
