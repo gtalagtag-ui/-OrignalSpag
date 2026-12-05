@@ -1,16 +1,13 @@
 public class RegularUndergrad extends UniversityStudent implements UniversityEntityOperations {
     private String program;
-    private double balance;
     private double discountRate;
-    private boolean cleared;
+
 
     public RegularUndergrad(String id, String fullName, String program){
         super(id, fullName);
         
         this.program=program;
-        this.balance=0;
         this.discountRate=0;
-        this.cleared=false;
     }
 
     @Override
@@ -41,8 +38,8 @@ public class RegularUndergrad extends UniversityStudent implements UniversityEnt
         double ratePerUnit = 1500.0;
         double miscFee = 4500.0;
         double gross = (totalUnits * ratePerUnit) + miscFee;
-        balance = gross - (gross * discountRate);
-        return balance;
+        setbalance = gross - (gross * discountRate);
+        return getbalance();
     }
 
     @Override
@@ -71,7 +68,7 @@ public class RegularUndergrad extends UniversityStudent implements UniversityEnt
 
     @Override
     public void approveClearance() {
-        if (balance <= 0) {
+        if (!checkcleared()) {
             cleared = true;
             System.out.println("[CLEARANCE] " + getfullName() + " is CLEARED for exams.");
         } else {
