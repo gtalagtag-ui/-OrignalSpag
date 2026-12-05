@@ -1,8 +1,7 @@
 import java.util.ArrayList;
 
-public abstract class UniversityStudent{
-  private String id;  //private because of encapsulation, so that other classes cannot change this.
-  private String fullName;
+public abstract class UniversityStudent extends GeneralParent{
+
 
   protected ArrayList<String>courses = new ArrayList<>(); //protected because of inheritance, so that it can access the child directly
   protected int totalUnits = 0;
