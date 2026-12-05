@@ -1,8 +1,6 @@
 class InternationalExchangeStudent extends UniversityStudent implements UniversityEntityOperations{
   private String homeUniversity;
   private String visaStatus;
-  private double balance;
-  private boolean cleared;
 
 public InternationalExchangeStudent(String id, String fullName, String homeUniversity, String visaStatus){
   super(id, fullName);
@@ -36,8 +34,8 @@ public InternationalExchangeStudent(String id, String fullName, String homeUnive
     public double calculateTuitionOrStipend() {
         double adminFee = 5000.0;
         double foreignStudentSurcharge = 7500.0;
-        balance = adminFee + foreignStudentSurcharge;
-        return balance;
+        getbalance = adminFee + foreignStudentSurcharge;
+        return getbalance();
     }
 
     @Override
@@ -60,7 +58,7 @@ public InternationalExchangeStudent(String id, String fullName, String homeUnive
 
     @Override
     public void approveClearance() {
-        if (balance <= 0 && visaStatus.equalsIgnoreCase("ACTIVE")) {
+        if (!checkcleared() && visaStatus.equalsIgnoreCase("ACTIVE")) {
             cleared = true;
             System.out.println("[CLEARANCE] Exchange student cleared for departure/exams.");
         } else {
