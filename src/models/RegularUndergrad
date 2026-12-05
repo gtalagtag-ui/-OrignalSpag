@@ -6,7 +6,6 @@ public class RegularUndergrad extends UniversityStudent implements UniversityEnt
 
     public RegularUndergrad(String id, String fullName, String program){
         super(id, fullName);
-        
         this.program=program;
     }
 
@@ -50,7 +49,7 @@ public class RegularUndergrad extends UniversityStudent implements UniversityEnt
             return;
         }
         setbalance(getbalance() - amount);
-        System.out.println("[BILLING] Payment of PHP " + amount + " received. Remaining balance: PHP " + balance);
+        System.out.println("[BILLING] Payment of PHP " + amount + " received. Remaining balance: PHP " + getbalance());
     }
 
     @Override
@@ -64,7 +63,7 @@ public class RegularUndergrad extends UniversityStudent implements UniversityEnt
         System.out.println("=== OFFICIAL RECORD: " + getfullName() + " [" + getid() + "] ===");
         System.out.println("Program: " + program + " | Units: " + totalUnits);
         System.out.println("Courses: " + courses);
-        System.out.println("Current Balance: PHP " + balance);
+        System.out.println("Current Balance: PHP " + getbalance());
     }
 
     @Override
