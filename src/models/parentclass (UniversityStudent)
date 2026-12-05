@@ -3,6 +3,7 @@ public abstract class UniversityStudent{
   private String fullName;
   protected ArrayList<String>courses = new ArrayList<>(); //protected because of inheritance, so that it can access the child directly
   protected int totalUnits = 0;
+  private double balance;
 
   public UniversityStudent(String id, String fullName){
   this.id = id;
@@ -21,8 +22,20 @@ public abstract class UniversityStudent{
     this.fullName = fullName;
   }
 
-  public int getMaxUnits() {
+  public int getMaxUnits() {  //overridable method
     return 24;
+  }
+
+  protected setbalance(double balance){    //allos to update the balance
+    this.setbalance = balance;
+  }
+
+  public double getbalance(){  //allow other class to access the balance
+    return balance;
+  }
+
+  protected boolean checkcleared(){  //check if cleared
+    return balance > 0;
   }
 
   public void enrollCourse(string courseCode, int units){
@@ -37,5 +50,4 @@ public abstract class UniversityStudent{
   
 }  
 
-//check balance method if applicable to be in the parent class
-//check cleared method if applicable to be in the parent class
+
