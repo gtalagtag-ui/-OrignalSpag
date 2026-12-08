@@ -7,13 +7,13 @@ abstract class UniversityMember {
     this.fullName = fullName;
   }
 
-  public String getid(){
+  public String getId(){
     return id;
   }
-  public String getfullName(){
+  public String getFullName(){
     return fullName;
   }
-  public void setfullName(String fullName){
+  public void setFullname(String fullName){
     this.fullName = fullName;
   }
 }
