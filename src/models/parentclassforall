@@ -13,6 +13,7 @@ public abstract class GeneralParent {
   public String getfullName(){
     return fullName;
   }
-  public void setfullName(String fullName){}
+  public void setfullName(String fullName){
     this.fullName = fullName;
+  }
 }
