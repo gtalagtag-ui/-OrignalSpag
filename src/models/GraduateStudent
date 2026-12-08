@@ -20,13 +20,13 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
 
   @Override
   public void dropCourse(String courseCode) {
-    for (int i = 0; i < courses.size(); i++) {
-      if (courses.get(i).startsWith(courseCode)) {
-        courses.remove(i);
+    for (int i = 0; i < enrolledCourses.size(); i++) {
+      if (enrolledCourses.get(i).getCourseCode().equalsIgnoreCase(courseCode)) {
+        enrolledCourses.remove(i);
         totalUnits -= 3;
         System.out.println("[DROP] Dropped grad course " + courseCode);
         return;
-       }
+      }
     }
   }
 
@@ -36,15 +36,15 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
       double labAndLibraryFee = 6000.0;
       double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
       double newbalance = gross - researchGrant;
-  
-      if (balance < 0) {
-      newbalance = 0
+
+      if (newbalance < 0) {
+        newbalance = 0;
       }
-  
+
     setbalance(newbalance);
-  
+
     return getbalance();
-}
+  }
 
   @Override
   public void processPayment(double amount) {
@@ -67,7 +67,7 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
   public void issueTranscriptOrRecord() {
     System.out.println("=== GRADUATE RECORD: " + getfullName() + " [" + getid() + "] ===");
     System.out.println("Thesis: " + thesisTopic + " | Units: " + totalUnits);
-    System.out.println("Courses: " + courses);
+    System.out.println("Courses: " + enrolledCourses);
     System.out.println("Current Balance: PHP " + getbalance());
   }
 
