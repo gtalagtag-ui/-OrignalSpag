@@ -1,4 +1,4 @@
-public TeachingAssistant extends GenrealParent implements UniversityEntityOperations {
+public class TeachingAssistant extends UniversityStudent implements UniversityEntityOperations, UniversityEmployee {
   private String assignedCourse;
   private ArrayList<String> enrolledCourses;
   private int units;
