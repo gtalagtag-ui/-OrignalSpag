@@ -1,10 +1,14 @@
-class GraduateStudent extends UniversityStudent implements UniversityEntityOperations{
+class GraduateStudent extends UniversityStudent implements UniversityEntityOperations {
   private String thesisTopic;
   private double researchGrant = 0.0;
   private boolean cleared = false;
 
   public GraduateStudent(String id, String fullName, String thesisTopic){
     super(id, fullName);
+    this.thesisTopic = thesisTopic;
+  }
+
+  public void setThesistopic (String thesisTopic) {
     this.thesisTopic = thesisTopic;
   }
 
@@ -19,18 +23,6 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
   }
 
   @Override
-  public void dropCourse(String courseCode) {
-    for (int i = 0; i < enrolledCourses.size(); i++) {
-      if (enrolledCourses.get(i).getCourseCode().equalsIgnoreCase(courseCode)) {
-        enrolledCourses.remove(i);
-        totalUnits -= 3;
-        System.out.println("[DROP] Dropped grad course " + courseCode);
-        return;
-      }
-    }
-  }
-
-  @Override
   public double calculateTuitionOrStipend() {
       double ratePerUnit = 2800.0;
       double labAndLibraryFee = 6000.0;
@@ -42,7 +34,6 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
       }
 
     setbalance(newbalance);
-
     return getbalance();
   }
 
@@ -52,8 +43,8 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
       System.out.println("[ERROR] Invalid payment amount.");
       return;
     }
-    setbalance(getbalance() - amount);  //get current balance and subtract to the amount 
 
+    setbalance(getbalance() - amount);  //get current balance and subtract to the amount 
     System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + getbalance());
   }
 
@@ -73,7 +64,7 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
 
   @Override
   public void approveClearance() {
-    if (!checkcleared()) {
+    if (!checkCleared()) {
       cleared = true;
       System.out.println("[CLEARANCE] Grad student " + getfullName() + " is CLEARED.");
     } else {
