@@ -2,25 +2,25 @@ abstract class UniversityStudent extends UniversityMember {
   protected ArrayList<Course> enrolledCourses = new ArrayList<>();
   protected int totalUnits = 0;
 
-  private double balance;
+  private double balance = 0.0;
 
   public UniversityStudent(String id, String fullName){    //constructor
-  super(id, fullName);
+    super(id, fullName);
   }
 
   public int getMaxUnits() {  //overridable method
     return 24;
   }
 
-  protected void setbalance(double balance){    //allos to update the balance
+  protected void setBalance(double balance){    //allows to update the balance
     this.balance = balance;
   }
 
-  public double getbalance(){  //allow other class to access the balance
+  public double getBalance(){  //allow other class to access the balance
     return balance;
   }
 
-  protected boolean checkcleared(){  //check if cleared(kung may balance)
+  protected boolean checkCleared(){  //check if cleared(if no existing balance)
     return balance > 0;
   }
 
@@ -49,8 +49,7 @@ abstract class UniversityStudent extends UniversityMember {
     enrolledCourses.add(selectedCourse);
     totalUnits += selectedCourse.getUnits();
 
-    System.out.println("[ENROLL] Successfully enrolled in "
-    + selectedCourse.getCourseCode());
+    System.out.println("[ENROLL] Successfully enrolled in " + selectedCourse.getCourseCode());
   }
 
   public void dropCourse(String courseCode) {
