@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
-public abstract class UniversityStudent extends GeneralParent{
-  protected ArrayList<String>courses = new ArrayList<>(); //protected because of inheritance, so that it can access the child directly
+public abstract class UniversityStudent extends GeneralParent {
+  protected ArrayList<Course> enrolledCourses = new ArrayList<>();
   protected int totalUnits = 0;
 
   private double balance;
@@ -26,16 +26,55 @@ public abstract class UniversityStudent extends GeneralParent{
     return balance > 0;
   }
 
-  public void enrollCourse(String courseCode, int units){
-    if(totalUnits + units > getMaxUnits()){
-      System.out.println("[ERROR] Max unit load (" + getMaxUnits() + ") exceeded for " + getfullName());
+  public void enrollCourse(Course course) {
+    if (course == null) {
+      System.out.println("[ENROLL] Invalid course.");
       return;
     }
-    courses.add(courseCode + "(" +units+ "u)");
-    totalUnits += units;
-    System.out.println ("[ENROLL] Added " + courseCode + "to" + getfullName());
+  
+    for (Course enrolled : enrolledCourses) {
+      if (enrolled.getCourseCode().equalsIgnoreCase(course.getCourseCode())) {
+        System.out.println("[ENROLL] Course already enrolled.");
+        return;
+      }
     }
   
+    enrolledCourses.add(course);
+    totalUnits += course.getUnits();
+  
+    System.out.println("[ENROLL] Successfully enrolled in " + course.getCourseCode());
+  }
+
+  // DROP COURSE
+  public void dropCourse(String courseCode) {
+    for (int i = 0; i < enrolledCourses.size(); i++) {
+  
+      Course course = enrolledCourses.get(i);
+    
+      if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
+        totalUnits -= course.getUnits();
+        enrolledCourses.remove(i);
+    
+        System.out.println("[DROP] Successfully dropped " + courseCode);
+        return;
+      }
+    }
+  
+    System.out.println("[DROP] Course not found.");
+  }
+  
+  
+  // DISPLAY ENROLLED COURSES
+  public void displayCourses() {
+    System.out.println("=== ENROLLED COURSES ===");
+    
+    for (Course course : enrolledCourses) {
+      System.out.println(course);
+    }
+    
+    System.out.println("Total Units: " + totalUnits);
+  }
+
 }  
 
 
