@@ -2,7 +2,7 @@ public abstract class UniversityMember {
   private String id;  //private because of encapsulation, so that other classes cannot change this.
   private String fullName;
 
-  public GeneralParent(String id, String fullName){
+  public UniversityMember(String id, String fullName){
     this.id = id;
     this.fullName = fullName;
   }
