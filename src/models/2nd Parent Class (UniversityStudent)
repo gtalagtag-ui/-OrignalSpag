@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public abstract class UniversityStudent extends UniversityMember {
+abstract class UniversityStudent extends UniversityMember {
   protected ArrayList<Course> enrolledCourses = new ArrayList<>();
   protected int totalUnits = 0;
 
