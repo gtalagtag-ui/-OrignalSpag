@@ -1,4 +1,4 @@
-public interface UniversityEntityOperations {
+interface UniversityEntityOperations {
 
     // Registration
     void registerToSystem();
