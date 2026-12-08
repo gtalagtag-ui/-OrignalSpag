@@ -1,7 +1,5 @@
 public class TeachingAssistant extends UniversityStudent implements UniversityEntityOperations, UniversityEmployee {
   private String assignedCourse;
-  private ArrayList<String> enrolledCourses;
-  private int units;
   private double tuitionBalance;
   private monthlyStipend;
   private boolean cleared;
@@ -10,40 +8,39 @@ public class TeachingAssistant extends UniversityStudent implements UniversityEn
     super(id, fullName);
     
     this.assignedCourse = assignedCourse;
-    this.enrolledCourses = new ArrayList<>();
-    this.units=0;
-    this.tuitionBalance=0;
-    this.monthlyStipend=18000;
-    this.cleared=false;  
+    this.tuitionBalance= 0.0;
+    this.monthlyStipend = 18000.0;
+    this.cleared = false;  
+  }
+
+  public String getAssignedCourse() {
+      return assignedCourse;
+  }
+
+  public void setMonthlyStipend(double monthlyStipend) {
+      this.monthlyStipend = monthlyStipend;
   }
 
   @Override
   public void registerToSystem() {
-    System.out.println("[REG] Teaching Assistant " + fullName + " assigned to assist " + assignedCourse);
-  }
-
-  @Override
-  public void enrollCourse(String courseCode, int u) {
-    enrolledCourses.add(courseCode + " (" + u + "u)");
-    units += u;
-    System.out.println("[ENROLL] TA " + fullName + " enrolled in " + courseCode);
-  }
-
-  @Override
-  public void dropCourse(String courseCode) {
-    enrolledCourses.removeIf(c -> c.startsWith(courseCode));
-    System.out.println("[DROP] TA dropped " + courseCode);
+    System.out.println("[REG] Teaching Assistant " + getFullname() + " assigned to assist " + getAssignedCourse);
   }
 
   @Override
   public double calculateTuitionOrStipend() {
-    double grossTuition = (units * 2800.0) + 6000.0;
+    double grossTuition = (totalUnits * 2800.0) + 6000.0;
     tuitionBalance = grossTuition - monthlyStipend;
+    setBalance(tuitionBalance);
     return tuitionBalance;
   }
 
   @Override
   public void processPayment(double amount) {
+    if (amount <= 0) {
+        System.out.println("[ERROR] Invalid payment amount.");
+        return;
+    }
+
     tuitionBalance -= amount;
     System.out.println("[BILLING] TA Ledger adjusted by PHP " + amount + ". Net Balance: PHP " + tuitionBalance);
   }
@@ -56,7 +53,7 @@ public class TeachingAssistant extends UniversityStudent implements UniversityEn
 
   @Override
   public void issueTranscriptOrRecord() {
-    System.out.println("=== TA RECORD: " + fullName + " (Assisting: " + assignedCourse + ") ===");
+    System.out.println("=== TA RECORD: " + getFullname() + " (Assisting: " + getAssignedCourse() + ") ===");
     System.out.println("Enrolled: " + enrolledCourses + " | Net Ledger: PHP " + tuitionBalance);
   }
 
@@ -64,7 +61,7 @@ public class TeachingAssistant extends UniversityStudent implements UniversityEn
   public void approveClearance() {
     if (tuitionBalance <= 0) {
       cleared = true;
-      System.out.println("[CLEARANCE] TA " + fullName + " cleared.");
+      System.out.println("[CLEARANCE] TA " + getFullname() + " cleared.");
     } else {
       System.out.println("[CLEARANCE] HOLD: TA owes PHP " + tuitionBalance);
     }
@@ -72,7 +69,7 @@ public class TeachingAssistant extends UniversityStudent implements UniversityEn
   
   @Override
   public void displayRecord() {
-    System.out.println("[TA] " + ta.id + " - " + ta.fullName + " (Assisting: " + ta.assignedCourse + ")");
+    System.out.println("[TA] " + getId() + " - " + getFullname() + " (Assisting: " + getAssignedCourse + ")");
   }
 
 }
