@@ -4,7 +4,7 @@ public interface UniversityEntityOperations {
     void registerToSystem();
 
     // Enrollment
-    void enrollCourse(String courseCode, int units);
+    void enrollCourse(Course courseCode, int units);
     void dropCourse(String courseCode);
 
     // Billing
