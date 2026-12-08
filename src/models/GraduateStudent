@@ -14,7 +14,7 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
 
   @Override
   public void registerToSystem() {
-    System.out.println("[REG] Grad Student " + getfullName() + " (" + getid() + ") | Thesis: " + thesisTopic);
+    System.out.println("[REG] Grad Student " + getFullname() + " (" + getId() + ") | Thesis: " + thesisTopic);
   }
 
   @Override
@@ -33,8 +33,8 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
         newbalance = 0;
       }
 
-    setbalance(newbalance);
-    return getbalance();
+    setBalance(newbalance);
+    return getBalance();
   }
 
   @Override
@@ -44,38 +44,38 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
       return;
     }
 
-    setbalance(getbalance() - amount);  //get current balance and subtract to the amount 
-    System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + getbalance());
+    setBalance(getBalance() - amount);  //get current balance and subtract to the amount 
+    System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + getBalance());
   }
 
   @Override
   public void applyScholarshipOrGrant(double flatAmount) {
     this.researchGrant = flatAmount;
-    System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + getfullName());
+    System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + getFullname());
   }
 
   @Override
   public void issueTranscriptOrRecord() {
-    System.out.println("=== GRADUATE RECORD: " + getfullName() + " [" + getid() + "] ===");
+    System.out.println("=== GRADUATE RECORD: " + getFullname() + " [" + getId() + "] ===");
     System.out.println("Thesis: " + thesisTopic + " | Units: " + totalUnits);
     System.out.println("Courses: " + enrolledCourses);
-    System.out.println("Current Balance: PHP " + getbalance());
+    System.out.println("Current Balance: PHP " + getBalance());
   }
 
   @Override
   public void approveClearance() {
     if (!checkCleared()) {
       cleared = true;
-      System.out.println("[CLEARANCE] Grad student " + getfullName() + " is CLEARED.");
+      System.out.println("[CLEARANCE] Grad student " + getFullname() + " is CLEARED.");
     } else {
       cleared = false;
-      System.out.println("[CLEARANCE] HOLD: Balance remaining PHP " + getbalance());
+      System.out.println("[CLEARANCE] HOLD: Balance remaining PHP " + getBalance());
     }
   }
 
   @Override
   public void displayRecord() {
-    System.out.println("[GRAD] " + getid() + " - " + getfullName() + " (Thesis: " + thesisTopic + ")");
+    System.out.println("[GRAD] " + getid() + " - " + getFullname() + " (Thesis: " + thesisTopic + ")");
   }
 
 }
