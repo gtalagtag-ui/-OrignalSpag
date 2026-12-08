@@ -6,7 +6,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 
   public RegularUndergrad(String id, String fullName, String program){
       super(id, fullName);
-      this.program=program;
+      this.program = program;
   }
 
   @Override
