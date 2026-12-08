@@ -1,4 +1,4 @@
-public class RegularUndergrad extends UniversityStudent implements UniversityEntityOperations {
+class RegularUndergrad extends UniversityStudent implements UniversityEntityOperations {
     private String program;
     private double discountRate = 0.0;
     private boolean cleared = false;
