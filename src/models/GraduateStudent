@@ -32,17 +32,18 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
 
   @Override
   public double calculateTuitionOrStipend() {
-    double ratePerUnit = 2800.0;
-    double labAndLibraryFee = 6000.0;
-    double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
-    double newbalance = gross - researchGrant;
-    if (balance < 0) {
-    newbalance = 0
-    }
-
-  setbalance(newbalance);
-
-  return getbalance();
+      double ratePerUnit = 2800.0;
+      double labAndLibraryFee = 6000.0;
+      double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
+      double newbalance = gross - researchGrant;
+  
+      if (balance < 0) {
+      newbalance = 0
+      }
+  
+    setbalance(newbalance);
+  
+    return getbalance();
 }
 
   @Override
@@ -51,7 +52,7 @@ public class GraduateStudent extends UniversityStudent implements UniversityEnti
       System.out.println("[ERROR] Invalid payment amount.");
       return;
     }
-  setbalance(getbalance() - amount);  //get current balance and subtract to the amount 
+    setbalance(getbalance() - amount);  //get current balance and subtract to the amount 
 
     System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + getbalance());
   }
