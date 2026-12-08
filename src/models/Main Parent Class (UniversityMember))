@@ -1,4 +1,4 @@
-public abstract class General {
+public abstract class UniversityMember {
   private String id;  //private because of encapsulation, so that other classes cannot change this.
   private String fullName;
 
