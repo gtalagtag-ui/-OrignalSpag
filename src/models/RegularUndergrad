@@ -11,7 +11,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 
   @Override
   public void registerToSystem() {
-      System.out.println("[REG] Undergrad " + getfullName() + " (" + getid() + ") registered under " + program);
+      System.out.println("[REG] Undergrad " + getFullName() + " (" + getId() + ") registered under " + program);
   }
 
   @Override
@@ -25,8 +25,8 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
       double miscFee = 4500.0;
       double gross = (totalUnits * ratePerUnit) + miscFee;
       double newbalance = gross - (gross*discountRate);
-      setbalance(newbalance);
-      return getbalance();
+      setBalance(newbalance);
+      return getBalance();
   }
 
   @Override
@@ -36,38 +36,38 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
           return;
       }
 
-      setbalance(getbalance() - amount);
-      System.out.println("[BILLING] Payment of PHP " + amount + " received. Remaining balance: PHP " + getbalance());
+      setBalance(getBalance() - amount);
+      System.out.println("[BILLING] Payment of PHP " + amount + " received. Remaining balance: PHP " + getBalance());
   }
 
   @Override
   public void applyScholarshipOrGrant(double percentage) {
       this.discountRate = percentage;
-      System.out.println("[GRANT] Applied " + (percentage * 100) + "% discount to " + getfullName());
+      System.out.println("[GRANT] Applied " + (percentage * 100) + "% discount to " + getFullname());
   }
 
   @Override
   public void issueTranscriptOrRecord() {
-      System.out.println("=== OFFICIAL RECORD: " + getfullName() + " [" + getid() + "] ===");
+      System.out.println("=== OFFICIAL RECORD: " + getFullname() + " [" + getId() + "] ===");
       System.out.println("Program: " + program + " | Units: " + totalUnits);
       System.out.println("Courses: " + enrolledCourses);
-      System.out.println("Current Balance: PHP " + getbalance());
+      System.out.println("Current Balance: PHP " + getBalance());
   }
 
   @Override
   public void approveClearance() {
       if (!checkcleared()) {
           cleared = true;
-          System.out.println("[CLEARANCE] " + getfullName() + " is CLEARED for exams.");
+          System.out.println("[CLEARANCE] " + getFullname() + " is CLEARED for exams.");
       } else {
           cleared = false;
-          System.out.println("[CLEARANCE] HOLD: " + getfullName() + " still owes PHP " + getbalance());
+          System.out.println("[CLEARANCE] HOLD: " + getFullName() + " still owes PHP " + getBalance());
       }
   }
 
   @Override
   public void displayRecord() {
-      System.out.println("[UNDERGRAD] " + getid() + " - " + getfullName() + " (" + program + ")");
+      System.out.println("[UNDERGRAD] " + getId() + " - " + getFullname() + " (" + program + ")");
   }
 
 }
