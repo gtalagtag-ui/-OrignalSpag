@@ -10,7 +10,7 @@ abstract class UniversityMember {
   public String getId(){
     return id;
   }
-  public String getFullName(){
+  public String getFullname(){
     return fullName;
   }
   public void setFullname(String fullName){
