@@ -26,55 +26,49 @@ abstract class UniversityStudent extends UniversityMember {
     return balance > 0;
   }
 
-  public void enrollCourse(Course course) {
-    if (course == null) {
-      System.out.println("[ENROLL] Invalid course.");
+  public void enrollCourse(String courseCode, ArrayList<Course> availableCourses) {
+    Course selectedCourse = null;
+    
+    for (Course course : availableCourses) {
+      if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
+        selectedCourse = course;
+        break;
+      }
+    }
+
+    if (selectedCourse == null) {
+      System.out.println("[ENROLL] Course not found.");
       return;
     }
-  
-    for (Course enrolled : enrolledCourses) {
-      if (enrolled.getCourseCode().equalsIgnoreCase(course.getCourseCode())) {
-        System.out.println("[ENROLL] Course already enrolled.");
+
+    for (Course course : enrolledCourses) {
+      if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
+        System.out.println("[ENROLL] Already enrolled.");
         return;
       }
     }
-  
-    enrolledCourses.add(course);
-    totalUnits += course.getUnits();
-  
-    System.out.println("[ENROLL] Successfully enrolled in " + course.getCourseCode());
+
+    enrolledCourses.add(selectedCourse);
+    totalUnits += selectedCourse.getUnits();
+
+    System.out.println("[ENROLL] Successfully enrolled in "
+    + selectedCourse.getCourseCode());
   }
 
-  // DROP COURSE
   public void dropCourse(String courseCode) {
     for (int i = 0; i < enrolledCourses.size(); i++) {
-  
       Course course = enrolledCourses.get(i);
-    
+
       if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
         totalUnits -= course.getUnits();
         enrolledCourses.remove(i);
-    
+        
         System.out.println("[DROP] Successfully dropped " + courseCode);
         return;
       }
     }
-  
-    System.out.println("[DROP] Course not found.");
-  }
-  
-  
-  // DISPLAY ENROLLED COURSES
-  public void displayCourses() {
-    System.out.println("=== ENROLLED COURSES ===");
-    
-    for (Course course : enrolledCourses) {
-      System.out.println(course);
-    }
-    
-    System.out.println("Total Units: " + totalUnits);
+
+    System.out.println("[DROP] Course not found in enrolled courses.");
   }
 
-}  
-
-
+} 
