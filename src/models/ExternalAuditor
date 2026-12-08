@@ -1,6 +1,4 @@
-import java.util.ArrayList;
-
-public class ExternalAuditor extends GeneralParent implements UniversityEntityOperations{
+class ExternalAuditor extends UniversityMember implements UniversityEntityOperations{
   public String Organization;
   public ArrayList<String> auditedCourses;
   public double flatFeeBalance;
@@ -12,13 +10,14 @@ public class ExternalAuditor extends GeneralParent implements UniversityEntityOp
   this.auditedCourses = new ArrayList<>();
   this.flatFeeBalance = 0;
   }
-@Override
+
+    @Override
     public void registerToSystem() {
-        System.out.println("[REG] External Auditor " + fullName + " from " + organization);
+        System.out.println("[REG] External Auditor " + getfullName() + " from " + getOrganization());
     }
 
     @Override
-    public void enrollCourse(String courseCode, int units) {
+    public void enrollCourse(String courseCode, ArrayList<Course> availableCourses) {
         auditedCourses.add(courseCode + " [AUDIT]");
         System.out.println("[AUDIT] Added " + courseCode + " to audit list.");
     }
@@ -49,7 +48,7 @@ public class ExternalAuditor extends GeneralParent implements UniversityEntityOp
 
     @Override
     public void issueTranscriptOrRecord() {
-        System.out.println("=== CERTIFICATE OF ATTENDANCE (NO CREDIT): " + fullName + " ===");
+        System.out.println("=== CERTIFICATE OF ATTENDANCE (NO CREDIT): " + getfullName() + " ===");
         System.out.println("Audited Courses: " + auditedCourses);
     }
 
@@ -60,6 +59,6 @@ public class ExternalAuditor extends GeneralParent implements UniversityEntityOp
 
   @Override
       public void displayRecord() {
-          System.out.println("[AUDITOR] " + au.id + " - " + au.fullName + " (" + au.organization + ")");
+          System.out.println("[AUDITOR] " + getid() + " - " + getfullName() + " (" + getOrganization() + ")");
       }
 }
