@@ -1,260 +1,259 @@
-public class main(String[] args) {
-  database.add(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
-  database.add(new GraduateStudent("2026-002", "Juan Dela Cruz", "AI in Distributed Systems"));
-  database.add(new InternationalExchangeStudent("2026-003", "Kenji Takahashi", "Tokyo Tech", "ACTIVE"));
-  database.add(new TeachingAssistant("2026-004", "Elena Reyes", "CS101 - Intro to Programming"));
-  database.add(new ExternalAuditor("2026-005", "Carlos Mendoza", "Department of Science and Tech"));
-  
-  boolean running = true;
-  
-  while (running) {
-    System.out.println("\n=======================================================");
-    System.out.println("   UNIVERSITY ENROLLMENT & BILLING SYSTEM (LEGACY v1)  ");
-    System.out.println("=======================================================");
-    System.out.println("1. List All Registered Records");
-    System.out.println("2. Register New Person");
-    System.out.println("3. Enroll Course");
-    System.out.println("4. Assess Tuition / Billing & Apply Grant");
-    System.out.println("5. Process Payment");
-    System.out.println("6. View Official Record & Check Clearance");
-    System.out.println("7. Special Administrative Update");
-    System.out.println("0. Exit System");
-    System.out.print("Select option: ");
-  
-    String choice = scanner.nextLine();
-  
-    switch (choice) {
-  
-      case "1": {
-        if (database.isEmpty()) {
-          System.out.println("[INFO] No registered records found.");
+public class main {
+  private Scanner scanner = new Scanner(System.in);
 
-          break;
-        }
+  public class main(String[] args) {
+    database.add(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
+    database.add(new GraduateStudent("2026-002", "Juan Dela Cruz", "AI in Distributed Systems"));
+    database.add(new InternationalExchangeStudent("2026-003", "Kenji Takahashi", "Tokyo Tech", "ACTIVE"));
+    database.add(new TeachingAssistant("2026-004", "Elena Reyes", "CS101 - Intro to Programming"));
+    database.add(new ExternalAuditor("2026-005", "Carlos Mendoza", "Department of Science and Tech"));
     
-        for (int i = 0; i < database.size(); i++) {
-          UniversityEntityOperations entity = database.get(i);
-          System.out.print(i + ": ");
-          entity.displayRecord();
-        }
-
-        break;       
-      }
-  
-      case "2": {
-        System.out.print("Type (1=Undergrad, 2=Grad, 3=Exchange, 4=TA, 5=Auditor): ");
-
-        String type = scanner.nextLine();
+    boolean running = true;
     
-        System.out.print("Enter ID: ");
-        String id = scanner.nextLine();
+    while (running) {
+      System.out.println("\n=======================================================");
+      System.out.println("   UNIVERSITY ENROLLMENT & BILLING SYSTEM (LEGACY v1)  ");
+      System.out.println("=======================================================");
+      System.out.println("1. List All Registered Records");
+      System.out.println("2. Register New Person");
+      System.out.println("3. Enroll Course");
+      System.out.println("4. Assess Tuition / Billing & Apply Grant");
+      System.out.println("5. Process Payment");
+      System.out.println("6. View Official Record & Check Clearance");
+      System.out.println("7. Special Administrative Update");
+      System.out.println("0. Exit System");
+      System.out.print("Select option: ");
     
-        System.out.print("Enter Full Name: ");
-        String name = scanner.nextLine();
-  
-        if (id.trim().isEmpty() || name.trim().isEmpty()) {
-          System.out.println("[ERROR] ID and Full Name cannot be empty.");
-
-          break;
-        }  // to be reviewed
-  
-        UniversityEntityOperations entity = null;  //to hold five entity objects
-  
-        switch(type) {
-          case "1":
-            System.out.print("Enter Degree Program: ");
-            String prog = scanner.nextLine();
-            entity = new RegularUndergrad(id, name, prog);
-          break;
-            
-          case "2":
-            System.out.print("Enter Thesis Topic: ");
-            String topic = scanner.nextLine();
-            entity = new GraduateStudent(id, name, topic);
-          break;
-          
-          case "3":
-            System.out.print("Enter Home University: ");
-            String uni = scanner.nextLine();
-            System.out.print("Enter Visa Status (ACTIVE/EXPIRED): ");
-            String visa = scanner.nextLine();
-            entity = new InternationalExchangeStudent(id, name, uni, visa);
-          break;
-          
-          case "4":
-            System.out.print("Enter Assigned Course to Assist: ");
-            String course = scanner.nextLine();
-            entity = new TeachingAssistant(id, name, course);
-          break;
-          
-          case "5":
-            System.out.print("Enter External Organization: ");
-            String org = scanner.nextLine();
-            entity = new ExternalAuditor(id, name, org);
-          break;
-        
-          default:
-            System.out.print("[ERROR] Invalid. Please enter a number from 1 to 5.");
-          break;
-        }
-
-        if (entity != null) {  //check if an object is created b4 adding to database
-          entity.registerToSystem();
-          database.add(entity);
-        }
-
-        break;
-      }
-  
-      case "3": {
-        UniversityEntityOperations entity = selectEntity();
-  
-        if (entity != null) {
-          System.out.print("Course Code (e.g., IT202): ");
-          String code = scanner.nextLine();
-          System.out.print("Units: ");
-          int units = Integer.parseInt(scanner.nextLine());
+      String choice = scanner.nextLine();
     
-          if (units <= 0) {
-            System.out.println("[ERROR] Units must be positive.");
+      switch (choice) {
+        case "1": {
+          if (database.isEmpty()) {
+            System.out.println("[INFO] No registered records found.");
+  
             break;
           }
-
-          entity.enrollCourse(code, units);
+      
+          for (int i = 0; i < database.size(); i++) {
+            UniversityEntityOperations entity = database.get(i);
+            System.out.print(i + ": ");
+            entity.displayRecord();
+          }
+          break;       
         }
-
-        break;
-      }
+    
+        case "2": {
+          System.out.print("Type (1=Undergrad, 2=Grad, 3=Exchange, 4=TA, 5=Auditor): ");
+          String type = scanner.nextLine();
+      
+          System.out.print("Enter ID: ");
+          String id = scanner.nextLine();
+      
+          System.out.print("Enter Full Name: ");
+          String name = scanner.nextLine();
+    
+          if (id.trim().isEmpty() || name.trim().isEmpty()) {
+            System.out.println("[ERROR] ID and Full Name cannot be empty.");
   
-      case "4": {
-        UniversityEntityOperations entity = selectEntity();
-  
-        if (entity != null) {
-          double initialDue = entity.calculateTuitionOrStipend();
-          System.out.println("[ASSESSMENT] Initial Computed Amount: PHP " + initialDue);
-          System.out.print("Apply Grant/Discount? (y/n): ");
+            break;
+          }
+    
+          UniversityEntityOperations entity = null;  //to hold five entity objects
+    
+          switch(type) {
+            case "1":
+              System.out.print("Enter Degree Program: ");
+              String prog = scanner.nextLine();
+              entity = new RegularUndergrad(id, name, prog);
+            break;
+              
+            case "2":
+              System.out.print("Enter Thesis Topic: ");
+              String topic = scanner.nextLine();
+              entity = new GraduateStudent(id, name, topic);
+            break;
+            
+            case "3":
+              System.out.print("Enter Home University: ");
+              String uni = scanner.nextLine();
+              System.out.print("Enter Visa Status (ACTIVE/EXPIRED): ");
+              String visa = scanner.nextLine();
+              entity = new InternationalExchangeStudent(id, name, uni, visa);
+            break;
+            
+            case "4":
+              System.out.print("Enter Assigned Course to Assist: ");
+              String course = scanner.nextLine();
+              entity = new TeachingAssistant(id, name, assignedCourse);
+            break;
+            
+            case "5":
+              System.out.print("Enter External Organization: ");
+              String org = scanner.nextLine();
+              entity = new ExternalAuditor(id, name, org);
+            break;
           
-          if (scanner.nextLine().equalsIgnoreCase("y")) {
-              // Inconsistent parameter behavior exposed to caller!
+            default:
+              System.out.print("[ERROR] Invalid. Please enter a number from 1 to 5.");
+            break;
+          }
+  
+          if (entity != null) {  //check if an object is created b4 adding to database
+            entity.registerToSystem();
+            database.add(entity);
+          }
+  
+          break;
+        }
+    
+        case "3": {
+          UniversityEntityOperations entity = selectEntity();
+    
+          if (entity != null) {
+            System.out.print("Course Code (e.g., IT202): ");
+            String code = scanner.nextLine();
+
+            System.out.print("Units: ");
+            int units = Integer.parseInt(scanner.nextLine());
+      
+            if (units <= 0) {
+              System.out.println("[ERROR] Units must be positive.");
+              break;
+            }
+  
+            entity.enrollCourse(code, units);
+          }
+  
+          break;
+        }
+    
+        case "4": {
+          UniversityEntityOperations entity = selectEntity();
+    
+          if (entity != null) {
+            double initialDue = entity.calculateTuitionOrStipend();
+            System.out.println("[ASSESSMENT] Initial Computed Amount: PHP " + initialDue);
+            System.out.print("Apply Grant/Discount? (y/n): ");
+            
+            if (scanner.nextLine().equalsIgnoreCase("y")) {
               if (entity instanceof GraduateStudent) {
                 System.out.print("Enter flat research grant in PHP: ");
               } else {
                 System.out.print("Enter discount rate (e.g., 0.20 for 20%): ");
               }
-  
-            double val = Double.parseDouble(scanner.nextLine());
-            entity.applyScholarshipOrGrant(val);
-            System.out.println("[ASSESSMENT] Updated Amount: PHP " + entity.calculateTuitionOrStipend());
+    
+              double val = Double.parseDouble(scanner.nextLine());
+              entity.applyScholarshipOrGrant(val);
+              System.out.println("[ASSESSMENT] Updated Amount: PHP " + entity.calculateTuitionOrStipend());
+            }
           }
-        }
-
-        break;
-      }
-  
-      case "5": {
-        UniversityEntityOperations entity = selectEntity();
-
-          if (entity != null) {
-            System.out.print("Enter Payment Amount (PHP): ");
-            double amt = Double.parseDouble(scanner.nextLine());
-            entity.processPayment(amt);
-          }
-      }
-  
-      case "6": {
-        UniversityEntityOperations entity = selectEntity();
-
-        if (entity != null) {
-          entity.issueTranscriptOrRecord();
-          entity.approveClearance();
-        }
-
-        break;
-      }
-      
-      case "7": {
-        UniversityEntityOperations target = selectEntity();
-      
-        if (target == null) {
           break;
         }
     
-        System.out.println("\nSPECIAL ADMINISTRATIVE UPDATE");
-        System.out.println("1. Update Thesis Topic (Grad Only)");
-        System.out.println("2. Update Visa Status (Exchange Only)");
-        System.out.println("3. Update Stipend Amount (TA Only)");
-        System.out.print("Select update: ");
-        
-        String sub = scanner.nextLine();
-        
-        switch (sub) {
-
-          case "1": {
-            if (target instanceof GraduateStudent) {
-              GraduateStudent grad = (GraduateStudent) target;
-            
-              System.out.print("New Thesis Topic: ");
-              grad.setThesisTopic(scanner.nextLine());
-            
-              System.out.println("Updated successfully.");
-            } else {
-              System.out.println("[ERROR] Selected record is not a Graduate Student.");
-            }
-
-            break;
-          }
-        
-          case "2": {
-            if (target instanceof InternationalExchangeStudent) {
-              InternationalExchangeStudent ex = (InternationalExchangeStudent) target;
-            
-              System.out.print("New Visa Status: ");
-              ex.setVisaStatus(scanner.nextLine());
-            
-              System.out.println("Updated successfully.");
-            } else {
-              System.out.println("[ERROR] Selected record is not an Exchange Student.");
-            }
-
-            break;
-          }
-        
-          case "3": {
-            if (target instanceof TeachingAssistant) {
-              TeachingAssistant ta = (TeachingAssistant) target;
-            
-              System.out.print("New Monthly Stipend: ");
-              ta.setMonthlyStipend(Double.parseDouble(scanner.nextLine()));
-            
-              System.out.println("Updated successfully.");
-            } else {
-              System.out.println("[ERROR] Selected record is not a Teaching Assistant.");
-            }
+        case "5": {
+          UniversityEntityOperations entity = selectEntity();
   
-            break;
-          }
-          
-          default: {
-            System.out.println("[ERROR] Invalid. Please enter a number from 0 to 7.");
-            break;
-          }
+            if (entity != null) {
+              System.out.print("Enter Payment Amount (PHP): ");
+              double amt = Double.parseDouble(scanner.nextLine());
+              entity.processPayment(amt);
+            }
         }
-
-        break;
-      }
-  
-      case "0": {
-        running = false;
-        System.out.println("Shutting down University Legacy System...");
-        break;
-      }
     
-      default: {
-        System.out.println("[ERROR] Invalid. Please enter a number from 0 to 7.");
-        break;
+        case "6": {
+          UniversityEntityOperations entity = selectEntity();
+  
+          if (entity != null) {
+            entity.issueTranscriptOrRecord();
+            entity.approveClearance();
+          }
+  
+          break;
+        }
+        
+        case "7": {
+          UniversityEntityOperations target = selectEntity();
+        
+          if (target == null) {
+            break;
+          }
+      
+          System.out.println("\nSPECIAL ADMINISTRATIVE UPDATE");
+          System.out.println("1. Update Thesis Topic (Grad Only)");
+          System.out.println("2. Update Visa Status (Exchange Only)");
+          System.out.println("3. Update Stipend Amount (TA Only)");
+          System.out.print("Select update: ");
+          
+          String sub = scanner.nextLine();
+          
+          switch (sub) {
+  
+            case "1": {
+              if (target instanceof GraduateStudent) {
+                GraduateStudent grad = (GraduateStudent) target;
+              
+                System.out.print("New Thesis Topic: ");
+                grad.setThesisTopic(scanner.nextLine());
+              
+                System.out.println("Updated successfully.");
+              } else {
+                System.out.println("[ERROR] Selected record is not a Graduate Student.");
+              }
+  
+              break;
+            }
+          
+            case "2": {
+              if (target instanceof InternationalExchangeStudent) {
+                InternationalExchangeStudent exchange = (InternationalExchangeStudent) target;
+              
+                System.out.print("New Visa Status: ");
+                exhange.setVisaStatus(scanner.nextLine());
+              
+                System.out.println("Updated successfully.");
+              } else {
+                System.out.println("[ERROR] Selected record is not an Exchange Student.");
+              }
+  
+              break;
+            }
+          
+            case "3": {
+              if (target instanceof TeachingAssistant) {
+                TeachingAssistant ta = (TeachingAssistant) target;
+              
+                System.out.print("New Monthly Stipend: ");
+                ta.setMonthlyStipend(Double.parseDouble(scanner.nextLine()));
+              
+                System.out.println("Updated successfully.");
+              } else {
+                System.out.println("[ERROR] Selected record is not a Teaching Assistant.");
+              }
+    
+              break;
+            }
+            
+            default: {
+              System.out.println("[ERROR] Invalid. Please enter a number from 0 to 7.");
+              break;
+            }
+          }
+  
+          break;
+        }
+    
+        case "0": {
+          running = false;
+          System.out.println("Shutting down University Legacy System...");
+          break;
+        }
+      
+        default: {
+          System.out.println("[ERROR] Invalid. Please enter a number from 0 to 7.");
+          break;
+        }
+  
       }
-
-    }
   }
   
   scanner.close();
@@ -270,12 +269,13 @@ public static UniversityEntityOperations selectEntity() {
   
   System.out.print("Enter Record Index (0 to " + (database.size() - 1) + "): ");
   
-  int idx = Integer.parseInt(scanner.nextLine());
+  int index = Integer.parseInt(scanner.nextLine());
   
-  if (idx < 0 || idx >= database.size()) {
+  if (index < 0 || index >= database.size()) {
     System.out.println("[ERROR] Invalid index.");
     return null;
   }
   
   return database.get(idx);
+}  
 }
