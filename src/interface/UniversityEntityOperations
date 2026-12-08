@@ -1,21 +1,15 @@
 interface UniversityEntityOperations {
-
-    // Registration
     void registerToSystem();
 
-    // Enrollment
     void enrollCourse(String courseCode, ArrayList<Course> availableCourses);
     void dropCourse(String courseCode);
 
-    // Billing
     double calculateTuitionOrStipend();
     void processPayment(double amount);
     void applyScholarshipOrGrant(double value);
 
-    // Records and clearance
     void issueTranscriptOrRecord();
     void approveClearance();
 
-    // Display
     void displayRecord();
 }
