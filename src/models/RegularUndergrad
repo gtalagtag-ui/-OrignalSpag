@@ -20,24 +20,11 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
   }
 
   @Override
-  public void dropCourse(String courseCode) {
-      for (int i = 0; i < enrolledCourses.size(); i++) {
-          if (enrolledCourses.get(i).getCourseCode().equalsIgnoreCase(courseCode)) {
-              enrolledCourses.remove(i);
-              totalUnits -= 3; // Hardcoded assumption
-              System.out.println("[DROP] Dropped " + courseCode + " for " + getfullName());
-          return;
-          }
-      }
-      System.out.println("[WARN] Course not found.");
-  }
-
-  @Override
   public double calculateTuitionOrStipend() {
       double ratePerUnit = 1500.0;
       double miscFee = 4500.0;
       double gross = (totalUnits * ratePerUnit) + miscFee;
-      double newbalance = gross- (gross*discountRate); //
+      double newbalance = gross - (gross*discountRate);
       setbalance(newbalance);
       return getbalance();
   }
@@ -48,6 +35,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
           System.out.println("[ERROR] Invalid payment amount.");
           return;
       }
+
       setbalance(getbalance() - amount);
       System.out.println("[BILLING] Payment of PHP " + amount + " received. Remaining balance: PHP " + getbalance());
   }
