@@ -1,4 +1,4 @@
-public class GraduateStudent extends UniversityStudent implements UniversityEntityOperations{
+class GraduateStudent extends UniversityStudent implements UniversityEntityOperations{
   private String thesisTopic;
   private double researchGrant = 0.0;
   private boolean cleared = false;
