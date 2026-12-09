@@ -21,7 +21,7 @@ abstract class UniversityStudent extends UniversityMember {
   }
 
   protected boolean checkCleared(){  //check if cleared(if no existing balance)
-    return balance > 0;
+    return balance <= 0;
   }
 
   public void enrollCourse(String courseCode, int units) {
@@ -29,6 +29,7 @@ abstract class UniversityStudent extends UniversityMember {
 
   if(units<=0){
     System.out.println("[ERROR] Units must be positive");
+    return;
 }  //if unit value is valid
     
     for (Course course : enrolledCourses) {
