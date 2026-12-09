@@ -14,7 +14,7 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
 
   @Override
   public void registerToSystem() {
-    System.out.println("[REG] Grad Student " + getFullname() + " (" + getId() + ") | Thesis: " + thesisTopic);
+    System.out.println("[REG] Grad Student " + getFullName() + " (" + getId() + ") | Thesis: " + thesisTopic);
   }
 
   @Override
@@ -51,12 +51,12 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
   @Override
   public void applyScholarshipOrGrant(double flatAmount) {
     this.researchGrant = flatAmount;
-    System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + getFullname());
+    System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + getFullName());
   }
 
   @Override
   public void issueTranscriptOrRecord() {
-    System.out.println("=== GRADUATE RECORD: " + getFullname() + " [" + getId() + "] ===");
+    System.out.println("=== GRADUATE RECORD: " + getFullName() + " [" + getId() + "] ===");
     System.out.println("Thesis: " + thesisTopic + " | Units: " + totalUnits);
     System.out.println("Courses: " + enrolledCourses);
     System.out.println("Current Balance: PHP " + getBalance());
@@ -64,9 +64,9 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
 
   @Override
   public void approveClearance() {
-    if (!checkCleared()) {
+    if (checkCleared()) {
       cleared = true;
-      System.out.println("[CLEARANCE] Grad student " + getFullname() + " is CLEARED.");
+      System.out.println("[CLEARANCE] Grad student " + getFullName() + " is CLEARED.");
     } else {
       cleared = false;
       System.out.println("[CLEARANCE] HOLD: Balance remaining PHP " + getBalance());
@@ -75,7 +75,7 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
 
   @Override
   public void displayRecord() {
-    System.out.println("[GRAD] " + getid() + " - " + getFullname() + " (Thesis: " + thesisTopic + ")");
+    System.out.println("[GRAD] " + getId() + " - " + getFullName() + " (Thesis: " + thesisTopic + ")");
   }
 
 }
