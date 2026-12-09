@@ -1,87 +1,69 @@
 abstract class UniversityStudent extends UniversityMember {
-  protected ArrayList<Course> enrolledCourses = new ArrayList<>();
-  protected int totalUnits = 0;
+	protected ArrayList<Course> enrolledCourses = new ArrayList<>();
+	protected int totalUnits = 0;
 
-  private double balance = 0.0;
+	private double balance = 0.0;
 
-  public UniversityStudent(String id, String fullName){    //constructor
-    super(id, fullName);
-  }
+	public UniversityStudent(String id, String fullName) {   //constructor
+		super(id, fullName);
+	}
 
-  public int getMaxUnits() {  //overridable method
-    return 24;
-  }
+	public int getMaxUnits() {  //overridable method
+		return 24;
+	}
 
-  protected void setBalance(double balance){    //allows to update the balance
-    this.balance = balance;
-  }
+	protected void setBalance(double balance) {   //allows to update the balance
+		this.balance = balance;
+	}
 
-  public double getBalance(){  //allow other class to access the balance
-    return balance;
-  }
+	public double getBalance() { //allow other class to access the balance
+		return balance;
+	}
 
-  protected boolean checkCleared(){  //check if cleared(if no existing balance)
-    return balance <= 0;
-  }
+	protected boolean checkCleared() { //check if cleared(if no existing balance)
+		return balance <= 0;
+	}
 
-  public void enrollCourse(String courseCode, int units) {
-    //Course selectedCourse = null;
+	public void enrollCourse(String courseCode, int units) {
 
-  if(units<=0){
-    System.out.println("[ERROR] Units must be positive");
-    return;
-}  //if unit value is valid
-    
-    for (Course course : enrolledCourses) {
-      if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
-        System.out.println("[ERROR] Already enrolled");
-        return;
-        //selectedCourse = course;
-        //break;
-      }
-    }
+		if(units<=0) {
+			System.out.println("[ERROR] Units must be positive");
+			return;
+		}  //if unit value is valid
 
-    if(totalUnits + units > getMaxUnits()){
-      System.out.println("[ERROR] Maximum units exceeded");
-      return;
-    }
+		for (Course course : enrolledCourses) {
+			if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
+				System.out.println("[ERROR] Already enrolled");
+				return;
+			}
+		}
 
-    //if (selectedCourse == null) {
-      //System.out.println("[ENROLL] Course not found.");
-     // return;
-    //}
+		if(totalUnits + units > getMaxUnits()) {
+			System.out.println("[ERROR] Maximum units exceeded");
+			return;
+		}
 
-    //for (Course course : enrolledCourses) {
-      //if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
-       // System.out.println("[ENROLL] Already enrolled.");
-       // return;
-   //   }
-  //  }
+		Course newCourse = new Course(courseCode, units);  //create new course object para sa user input
+		enrolledCourses.add(newCourse);    //add the course to the student enrolled course
+		totalUnits += units;   //update the students total units
 
-    Course newCourse = new Course(courseCode, units);  //craete new course object para sa user input
-    enrolledCourses.add(newCourse);    //add the course to the student enrolled course
-    totalUnits += units;   //update the students total units
+		System.out.println("[ENROLL] Successfully enrolled in " + courseCode);
+	}
 
-    //enrolledCourses.add(selectedCourse);
-    //totalUnits += selectedCourse.getUnits();
+	public void dropCourse(String courseCode) {
+		for (int i = 0; i < enrolledCourses.size(); i++) {
+			Course course = enrolledCourses.get(i);
 
-    System.out.println("[ENROLL] Successfully enrolled in " + courseCode);
-  }
+			if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
+				totalUnits -= course.getUnits();
+				enrolledCourses.remove(i);
 
-  public void dropCourse(String courseCode) {
-    for (int i = 0; i < enrolledCourses.size(); i++) {
-      Course course = enrolledCourses.get(i);
+				System.out.println("[DROP] Successfully dropped " + courseCode);
+				return;
+			}
+		}
 
-      if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
-        totalUnits -= course.getUnits();
-        enrolledCourses.remove(i);
-        
-        System.out.println("[DROP] Successfully dropped " + courseCode);
-        return;
-      }
-    }
+		System.out.println("[DROP] Course not found in enrolled courses.");
+	}
 
-    System.out.println("[DROP] Course not found in enrolled courses.");
-  }
-
-} 
+}
