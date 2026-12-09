@@ -114,12 +114,14 @@ public class main {
             String code = scanner.nextLine();
 
             System.out.print("Units: ");
-            int units = Integer.parseInt(scanner.nextLine());
+            //int units = Integer.parseInt(scanner.nextLine());
+            int units = scanner.nextInt(();
+            scanner.nextLine();
       
-            if (units <= 0) {
-              System.out.println("[ERROR] Units must be positive.");
-              break;
-            }
+            //if (units <= 0) {    //parang nasa parent class na ni
+              //System.out.println("[ERROR] Units must be positive.");
+             // break;
+            //}
   
             entity.enrollCourse(code, units);
           }
