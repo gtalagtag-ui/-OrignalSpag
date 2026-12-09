@@ -17,7 +17,7 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 
   @Override
   public void registerToSystem() {
-      System.out.println("[REG] Exchange Student " + getFullname() + " from " + homeUniversity + " (Visa: " + visaStatus + ")");
+      System.out.println("[REG] Exchange Student " + getFullName() + " from " + homeUniversity + " (Visa: " + visaStatus + ")");
   }
 
   @Override
@@ -53,7 +53,10 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 
   @Override
   public void applyScholarshipOrGrant(double percentage) {
-    if()
+    if(percentage<0 || percentage>1){
+      System.out.println("[ERROR] Invalid discount percentage");
+      return;
+    }
       discountRate = percentage;
       System.out.println("[GRANT] Applied partner MOU discount to surcharge.");
   }
@@ -77,6 +80,6 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 
   @Override
   public void displayRecord() {
-    System.out.println("[EXCHANGE] " + getId() + " - " + getFullname() + " (" + ex.homeUniversity + ")");
+    System.out.println("[EXCHANGE] " + getId() + " - " + getFullName() + " (" + homeUniversity + ")");
   }
 }
