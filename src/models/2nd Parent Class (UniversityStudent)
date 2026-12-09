@@ -24,32 +24,47 @@ abstract class UniversityStudent extends UniversityMember {
     return balance > 0;
   }
 
-  public void enrollCourse(String courseCode, ArrayList<Course> availableCourses) {
-    Course selectedCourse = null;
+  public void enrollCourse(String courseCode, int units) {
+    //Course selectedCourse = null;
+
+  if(units<=0){
+    System.out.println("[ERROR] Units must be positive")
+}  //if unit value is valid
     
-    for (Course course : availableCourses) {
+    for (Course course : enrolledCourses) {
       if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
-        selectedCourse = course;
-        break;
+        System.out.println("[ERROR] Already enrolled");
+        return;
+        //selectedCourse = course;
+        //break;
       }
     }
 
-    if (selectedCourse == null) {
-      System.out.println("[ENROLL] Course not found.");
+    if(totalUnits + units > getMaxUnits()){
+      System.out.println("[ERROR] Maximum units exceeded");
       return;
     }
 
-    for (Course course : enrolledCourses) {
-      if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
-        System.out.println("[ENROLL] Already enrolled.");
-        return;
-      }
-    }
+    //if (selectedCourse == null) {
+      //System.out.println("[ENROLL] Course not found.");
+     // return;
+    //}
 
-    enrolledCourses.add(selectedCourse);
-    totalUnits += selectedCourse.getUnits();
+    //for (Course course : enrolledCourses) {
+      //if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
+       // System.out.println("[ENROLL] Already enrolled.");
+       // return;
+   //   }
+  //  }
 
-    System.out.println("[ENROLL] Successfully enrolled in " + selectedCourse.getCourseCode());
+    Course newCourse = new Course(courseCode, units);  //craete new course object para sa user input
+    enrolledCourses.add(newCourse);    //add the course to the student enrolled course
+    totalUnits += units;   //update the students total units
+
+    //enrolledCourses.add(selectedCourse);
+    //totalUnits += selectedCourse.getUnits();
+
+    System.out.println("[ENROLL] Successfully enrolled in " + courseCode);
   }
 
   public void dropCourse(String courseCode) {
