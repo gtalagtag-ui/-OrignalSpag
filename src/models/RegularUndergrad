@@ -56,7 +56,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 
   @Override
   public void approveClearance() {
-      if (checkcleared()) {
+      if (checkCleared()) {
           cleared = true;
           System.out.println("[CLEARANCE] " + getFullName() + " is CLEARED for exams.");
       } else {
