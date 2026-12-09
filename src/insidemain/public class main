@@ -86,7 +86,7 @@ public class main {
             case "4":
               System.out.print("Enter Assigned Course to Assist: ");
               String course = scanner.nextLine();
-              entity = new TeachingAssistant(id, name, assignedCourse);
+              entity = new TeachingAssistant(id, name, course);
             break;
             
             case "5":
