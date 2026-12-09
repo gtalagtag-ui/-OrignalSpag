@@ -1,7 +1,6 @@
 class InternationalExchangeStudent extends UniversityStudent implements UniversityEntityOperations{
   private String homeUniversity;
   private String visaStatus;
-  private double balance = 0.0;
   private boolean cleared = false;
 
   public InternationalExchangeStudent(String id, String fullName, String homeUniversity, String visaStatus){
@@ -36,7 +35,7 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
       double gross = adminFee + foreignStudentSurcharge;
       double newbalance = gross - (foreignStudentSurcharge*discountRate);  //
 
-      set newbalance();
+      set newBalance(newbalance);
       return getBalance();
   }
 
