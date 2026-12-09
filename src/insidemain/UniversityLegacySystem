@@ -307,6 +307,7 @@ public class UniversityLegacySystem {
 
   scanner.close();
 }
+}
 
 
 public static UniversityEntityOperations selectEntity() {
@@ -335,3 +336,4 @@ public static UniversityEntityOperations selectEntity() {
   return database.get(index);
 }  
 }
+
