@@ -1,22 +1,22 @@
 class Course {
-  private String courseCode;
-  private int units;
-  
-  public Course(String courseCode, int units) {
-    this.courseCode = courseCode;
-    this.units = units;
-  }
+	private String courseCode;
+	private int units;
 
-  public String getCourseCode() {
-    return courseCode;
-  }
+	public Course(String courseCode, int units) {
+		this.courseCode = courseCode;
+		this.units = units;
+	}
 
-  public int getUnits() {
-    return units;
-  }
+	public String getCourseCode() {
+		return courseCode;
+	}
 
-  @Override
-  public String toString() {
-    return courseCode + "(" + units + " units)";
-    }
+	public int getUnits() {
+		return units;
+	}
+
+	@Override
+	public String toString() {
+		return courseCode + "(" + units + " units)";
+	}
 }
