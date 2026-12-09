@@ -1,9 +1,9 @@
-public class Main {
+public class UniversityLegacySystem {
   private static Scanner scanner = new Scanner(System.in);
   private static ArrayList<UniversityEntityOperations>database = new ArrayList<>();
   //private Scanner scanner = new Scanner(System.in);
 
-  public class Main(String[] args) {
+  public class UniversityLegacySystem (String[] args) {
     database.add(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
     database.add(new GraduateStudent("2026-002", "Juan Dela Cruz", "AI in Distributed Systems"));
     database.add(new InternationalExchangeStudent("2026-003", "Kenji Takahashi", "Tokyo Tech", "ACTIVE"));
