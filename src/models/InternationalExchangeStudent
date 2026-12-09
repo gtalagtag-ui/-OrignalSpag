@@ -1,6 +1,7 @@
 class InternationalExchangeStudent extends UniversityStudent implements UniversityEntityOperations{
   private String homeUniversity;
   private String visaStatus;
+  private double discountRate = 0.0;
   private boolean cleared = false;
 
   public InternationalExchangeStudent(String id, String fullName, String homeUniversity, String visaStatus){
