@@ -239,7 +239,7 @@ public class UniversityLegacySystem {
             }
             
             default: {
-              System.out.println("[ERROR] Invalid. Please enter a number from 0 to 7.");
+              System.out.println("[ERROR] Invalid. Please enter a number from 1 to 3.");
               break;
             }
           }
