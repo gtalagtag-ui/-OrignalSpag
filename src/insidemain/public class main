@@ -1,5 +1,7 @@
 public class main {
-  private Scanner scanner = new Scanner(System.in);
+  private static Scanner scanner = new Scanner(System.in);
+  private static ArrayList<UniversityEntityOperations>database = new ArrayList<>();
+  //private Scanner scanner = new Scanner(System.in);
 
   public class main(String[] args) {
     database.add(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
