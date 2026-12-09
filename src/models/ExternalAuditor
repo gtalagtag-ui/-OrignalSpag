@@ -1,7 +1,7 @@
 class ExternalAuditor extends UniversityMember implements UniversityEntityOperations{
-  public String Organization;
-  public ArrayList<String> auditedCourses;
-  public double flatFeeBalance;
+  private String Organization;
+  private ArrayList<String> auditedCourses;
+  private double flatFeeBalance;
 
   public ExternalAuditor(String id, String fullName, String organization){
     super(id, fullName);
@@ -17,7 +17,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 
   @Override
   public void registerToSystem() {
-      System.out.println("[REG] External Auditor " + getFullname() + " from " + getOrganization());
+      System.out.println("[REG] External Auditor " + getFullName() + " from " + getOrganization());
   }
 
   @Override
@@ -33,8 +33,11 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 
   @Override
   public void dropCourse(String courseCode) {
-      auditedCourses.removeIf(course -> course.startsWith(courseCode));
-      System.out.println("[AUDIT] Removed " + courseCode);
+    if(auditedCourses.remove(courseCode)){
+      System.out.println("[AUDIT] Removed "+courseCode);
+    }else{
+      System.out.println("[AUDIT] Course not found");
+    }
   }
 
   @Override
@@ -56,13 +59,17 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 
   @Override
   public void applyScholarshipOrGrant(double percentage) {
+    if(percentage<0 || percentage>1){
+      System.out.println("[ERROR] Invalid discount");
+      return
+    }
       flatFeeBalance -= (flatFeeBalance * percentage);
       System.out.println("[BILLING] Corporate partner discount applied.");
   }
 
   @Override
   public void issueTranscriptOrRecord() {
-      System.out.println("=== CERTIFICATE OF ATTENDANCE (NO CREDIT): " + getFullname() + " ===");
+      System.out.println("=== CERTIFICATE OF ATTENDANCE (NO CREDIT): " + getFullName() + " ===");
       System.out.println("Audited Courses: " + auditedCourses);
   }
 
