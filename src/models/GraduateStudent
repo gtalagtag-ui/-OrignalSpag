@@ -1,81 +1,91 @@
 class GraduateStudent extends UniversityStudent implements UniversityEntityOperations {
-  private String thesisTopic;
-  private double researchGrant = 0.0;
-  private boolean cleared = false;
+	private String thesisTopic;
+	private double researchGrant = 0.0;
+	private boolean cleared = false;
 
-  public GraduateStudent(String id, String fullName, String thesisTopic){
-    super(id, fullName);
-    this.thesisTopic = thesisTopic;
-  }
+	public GraduateStudent(String id, String fullName, String thesisTopic) {
+		super(id, fullName);
+		this.thesisTopic = thesisTopic;
+	}
 
-  public void setThesisTopic (String thesisTopic) {
-    this.thesisTopic = thesisTopic;
-  }
+	public void setThesisTopic (String thesisTopic) {
+		this.thesisTopic = thesisTopic;
+	}
 
-  @Override
-  public void registerToSystem() {
-    System.out.println("[REG] Grad Student " + getFullName() + " (" + getId() + ") | Thesis: " + thesisTopic);
-  }
+	@Override
+	public void registerToSystem() {
+		System.out.println("[REG] Grad Student " + getFullName() + " (" + getId() + ") | Thesis: " + thesisTopic);
+	}
 
-  @Override
-  public int getMaxUnits(){
-    return 12; 
-  }
+	@Override
+	public int getMaxUnits() {
+		return 12;
+	}
 
-  @Override
-  public double calculateTuitionOrStipend() {
-      double ratePerUnit = 2800.0;
-      double labAndLibraryFee = 6000.0;
-      double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
-      double newbalance = gross - researchGrant;
+	@Override
+	public double calculateTuitionOrStipend() {
+		double ratePerUnit = 2800.0;
+		double labAndLibraryFee = 6000.0;
+		double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
+		double newbalance = gross - researchGrant;
 
-      if (newbalance < 0) {
-        newbalance = 0;
-      }
+		if (newbalance < 0) {
+			newbalance = 0;
+		}
 
-    setBalance(newbalance);
-    return getBalance();
-  }
+		setBalance(newbalance);
+		return getBalance();
+	}
 
-  @Override
-  public void processPayment(double amount) {
-    if (amount <= 0) {
-      System.out.println("[ERROR] Invalid payment amount.");
-      return;
-    }
+	@Override
+	public void processPayment(double amount) {
+		if (amount <= 0) {
+			System.out.println("[ERROR] Invalid payment amount.");
+			return;
+		}
 
-    setBalance(getBalance() - amount);  //get current balance and subtract to the amount 
-    System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + getBalance());
-  }
+		if (amount > getBalance()) {
+			System.out.println("[ERROR] Payment exceeds remaining balance.");
+			return;
+		}
 
-  @Override
-  public void applyScholarshipOrGrant(double flatAmount) {
-    this.researchGrant = flatAmount;
-    System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + getFullName());
-  }
+		setBalance(getBalance() - amount);  //get current balance and subtract to the amount
+		System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + getBalance());
+	}
 
-  @Override
-  public void issueTranscriptOrRecord() {
-    System.out.println("=== GRADUATE RECORD: " + getFullName() + " [" + getId() + "] ===");
-    System.out.println("Thesis: " + thesisTopic + " | Units: " + totalUnits);
-    System.out.println("Courses: " + enrolledCourses);
-    System.out.println("Current Balance: PHP " + getBalance());
-  }
+	@Override
+	public void applyScholarshipOrGrant(double flatAmount) {
+		if (flatAmount < 0) {
+			System.out.println("[ERROR] Research grant cannot be negative.");
+			return;
+		}
 
-  @Override
-  public void approveClearance() {
-    if (checkCleared()) {
-      cleared = true;
-      System.out.println("[CLEARANCE] Grad student " + getFullName() + " is CLEARED.");
-    } else {
-      cleared = false;
-      System.out.println("[CLEARANCE] HOLD: Balance remaining PHP " + getBalance());
-    }
-  }
+		this.researchGrant = flatAmount;
+		System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + getFullName());
+	}
 
-  @Override
-  public void displayRecord() {
-    System.out.println("[GRAD] " + getId() + " - " + getFullName() + " (Thesis: " + thesisTopic + ")");
-  }
+	@Override
+	public void issueTranscriptOrRecord() {
+		System.out.println("=== GRADUATE RECORD: " + getFullName() + " [" + getId() + "] ===");
+		System.out.println("Thesis: " + thesisTopic + " | Units: " + totalUnits);
+		System.out.println("Courses: " + enrolledCourses);
+		System.out.println("Current Balance: PHP " + getBalance());
+	}
+
+	@Override
+	public void approveClearance() {
+		if (checkCleared()) {
+			cleared = true;
+			System.out.println("[CLEARANCE] Grad student " + getFullName() + " is CLEARED.");
+		} else {
+			cleared = false;
+			System.out.println("[CLEARANCE] HOLD: Balance remaining PHP " + getBalance());
+		}
+	}
+
+	@Override
+	public void displayRecord() {
+		System.out.println("[GRAD] " + getId() + " - " + getFullName() + " (Thesis: " + thesisTopic + ")");
+	}
 
 }
