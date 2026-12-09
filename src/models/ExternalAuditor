@@ -1,85 +1,99 @@
-class ExternalAuditor extends UniversityMember implements UniversityEntityOperations{
-  private String Organization;
-  private ArrayList<String> auditedCourses;
-  private double flatFeeBalance;
+class ExternalAuditor extends UniversityMember implements UniversityEntityOperations {
+	private String organization;
+	private ArrayList<String> auditedCourses;
+	private double flatFeeBalance;
+	private double discountRate = 0.0;
 
-  public ExternalAuditor(String id, String fullName, String organization){
-    super(id, fullName);
-  
-    this.organization = Organization;
-    this.auditedCourses = new ArrayList<>();
-    this.flatFeeBalance = 0;
-  }
+	public ExternalAuditor(String id, String fullName, String organization) {
+		super(id, fullName);
 
-  public String getOrganization() {
-    return organization;
-  }
+		this.organization = organization;
+		this.auditedCourses = new ArrayList<>();
+		this.flatFeeBalance = 0;
+	}
 
-  @Override
-  public void registerToSystem() {
-      System.out.println("[REG] External Auditor " + getFullName() + " from " + getOrganization());
-  }
+	public String getOrganization() {
+		return organization;
+	}
 
-  @Override
-  public void enrollCourse(String courseCode, int units) {
-      if(auditedCourses.contains(courseCode)){
-        System.out.println("[AUDIT] Course already recorded");
-        return;
-      }
+	@Override
+	public void registerToSystem() {
+		System.out.println("[REG] External Auditor " + getFullName() + " from " + getOrganization());
+	}
 
-      auditedCourses.add(courseCode);
-      System.out.println("[AUDIT] Added " + courseCode + " to audit list.");
-  }
+	@Override
+	public void enrollCourse(String courseCode, int units) {
+		for (String course : auditedCourses) {
+			if (course.equalsIgnoreCase(courseCode)) {
+				System.out.println("[AUDIT] Course already recorded");
+				return;
+			}
+		}
 
-  @Override
-  public void dropCourse(String courseCode) {
-    if(auditedCourses.remove(courseCode)){
-      System.out.println("[AUDIT] Removed "+courseCode);
-    }else{
-      System.out.println("[AUDIT] Course not found");
-    }
-  }
+		auditedCourses.add(courseCode);
+		System.out.println("[AUDIT] Added " + courseCode + " to audit list.");
+	}
 
-  @Override
-  public double calculateTuitionOrStipend() {
-      flatFeeBalance = auditedCourses.size() * 2000.0;
-      return flatFeeBalance;
-  }
+	@Override
+	public void dropCourse(String courseCode) {
+		for (int i = 0; i < auditedCourses.size(); i++) {
+			if (auditedCourses.get(i).equalsIgnoreCase(courseCode)) {
+				auditedCourses.remove(i);
+				System.out.println("[AUDIT] Removed " + courseCode);
+				return;
+			}
+		}
 
-  @Override
-  public void processPayment(double amount) {
-      if (amount <= 0) {
-          System.out.println("[ERROR] Invalid payment amount.");
-          return;
-      }
+		System.out.println("[AUDIT] Course not found");
+	}
 
-      flatFeeBalance -= amount;
-      System.out.println("[BILLING] Audit fee paid: PHP " + amount + ". Remaining: PHP " + flatFeeBalance);
-  }
+	@Override
+	public double calculateTuitionOrStipend() {
+		double gross = auditedCourses.size() * 2000.0;
+		flatFeeBalance = gross - (gross * discountRate);
+		return flatFeeBalance;
+	}
 
-  @Override
-  public void applyScholarshipOrGrant(double percentage) {
-    if(percentage<0 || percentage>1){
-      System.out.println("[ERROR] Invalid discount");
-      return;
-    }
-      flatFeeBalance -= (flatFeeBalance * percentage);
-      System.out.println("[BILLING] Corporate partner discount applied.");
-  }
+	@Override
+	public void processPayment(double amount) {
+		if (amount <= 0) {
+			System.out.println("[ERROR] Invalid payment amount.");
+			return;
+		}
 
-  @Override
-  public void issueTranscriptOrRecord() {
-      System.out.println("=== CERTIFICATE OF ATTENDANCE (NO CREDIT): " + getFullName() + " ===");
-      System.out.println("Audited Courses: " + auditedCourses);
-  }
+		if (amount > flatFeeBalance) {
+			System.out.println("[ERROR] Payment exceeds remaining balance.");
+			return;
+		}
 
-  @Override
-  public void approveClearance() {
-      System.out.println("[CLEARANCE] Library/Campus pass " + (flatFeeBalance <= 0 ? "ACTIVE" : "SUSPENDED"));
-  }
+		flatFeeBalance -= amount;
+		System.out.println("[BILLING] Audit fee paid: PHP " + amount + ". Remaining: PHP " + flatFeeBalance);
+	}
 
-  @Override
-  public void displayRecord() {
-      System.out.println("[AUDITOR] " + getId() + " - " + getFullName() + " (" + getOrganization() + ")");
-  }
+	@Override
+	public void applyScholarshipOrGrant(double percentage) {
+		if(percentage<0 || percentage>1) {
+			System.out.println("[ERROR] Invalid discount");
+			return;
+		}
+
+		discountRate = percentage;
+		System.out.println("[BILLING] Corporate partner discount applied.");
+	}
+
+	@Override
+	public void issueTranscriptOrRecord() {
+		System.out.println("=== CERTIFICATE OF ATTENDANCE (NO CREDIT): " + getFullName() + " ===");
+		System.out.println("Audited Courses: " + auditedCourses);
+	}
+
+	@Override
+	public void approveClearance() {
+		System.out.println("[CLEARANCE] Library/Campus pass " + (flatFeeBalance <= 0 ? "ACTIVE" : "SUSPENDED"));
+	}
+
+	@Override
+	public void displayRecord() {
+		System.out.println("[AUDITOR] " + getId() + " - " + getFullName() + " (" + getOrganization() + ")");
+	}
 }
