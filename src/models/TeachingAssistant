@@ -49,7 +49,7 @@ public class TeachingAssistant extends UniversityStudent implements UniversityEn
   @Override
   public void applyScholarshipOrGrant(double percentage) {
     if(percentage <0){
-      System.out.printl("[ERROR] Invalid stipend");
+      System.out.println("[ERROR] Invalid stipend");
       return;
     }
     
