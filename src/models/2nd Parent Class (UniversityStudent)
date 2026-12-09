@@ -28,7 +28,7 @@ abstract class UniversityStudent extends UniversityMember {
     //Course selectedCourse = null;
 
   if(units<=0){
-    System.out.println("[ERROR] Units must be positive")
+    System.out.println("[ERROR] Units must be positive");
 }  //if unit value is valid
     
     for (Course course : enrolledCourses) {
