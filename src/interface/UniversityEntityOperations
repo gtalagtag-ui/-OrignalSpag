@@ -1,7 +1,7 @@
 interface UniversityEntityOperations {
     void registerToSystem();
 
-    void enrollCourse(String courseCode, ArrayList<Course> availableCourses);
+    void enrollCourse(String courseCode, int units);
     void dropCourse(String courseCode);
 
     double calculateTuitionOrStipend();
