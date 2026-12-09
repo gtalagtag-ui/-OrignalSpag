@@ -280,6 +280,7 @@ public static UniversityEntityOperations selectEntity() {
     return null;
   }
   
-  return database.get(idx);
+  return database.get(index);
 }  
 }
+
