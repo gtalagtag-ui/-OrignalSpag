@@ -8,7 +8,7 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
     this.thesisTopic = thesisTopic;
   }
 
-  public void setThesistopic (String thesisTopic) {
+  public void setThesisTopic (String thesisTopic) {
     this.thesisTopic = thesisTopic;
   }
 
