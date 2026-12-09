@@ -26,7 +26,7 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
           System.out.println("[ERROR] Cannot enroll. Visa is not ACTIVE.");
           return;
       }
-      super.enrollCourse(courseCode, units);
+      super.enrollCourse(courseCode, availableCourses);
   }
 
   @Override
