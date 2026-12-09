@@ -1,82 +1,91 @@
-public class TeachingAssistant extends UniversityStudent implements UniversityEntityOperations {
-  private String assignedCourse;
-  private double tuitionBalance;
-  private double monthlyStipend;
-  private boolean cleared;
+class TeachingAssistant extends UniversityStudent implements UniversityEntityOperations {
+	private String assignedCourse;
+	private double tuitionBalance;
+	private double monthlyStipend;
+	private boolean cleared;
 
-  public TeachingAssistant(String id, String fullName, String assignedCourse){
-    super(id, fullName);
-    
-    this.assignedCourse = assignedCourse;
-    this.tuitionBalance= 0.0;
-    this.monthlyStipend = 18000.0;
-    this.cleared = false;  
-  }
+	public TeachingAssistant(String id, String fullName, String assignedCourse) {
+		super(id, fullName);
 
-  public String getAssignedCourse() {
-      return assignedCourse;
-  }
+		this.assignedCourse = assignedCourse;
+		this.tuitionBalance= 0.0;
+		this.monthlyStipend = 18000.0;
+		this.cleared = false;
+	}
 
-  public void setMonthlyStipend(double monthlyStipend) {
-      this.monthlyStipend = monthlyStipend;
-  }
+	public String getAssignedCourse() {
+		return assignedCourse;
+	}
 
-  @Override
-  public void registerToSystem() {
-    System.out.println("[REG] Teaching Assistant " + getFullName() + " assigned to assist " + getAssignedCourse());
-  }
+	public void setMonthlyStipend(double monthlyStipend) {
+		this.monthlyStipend = monthlyStipend;
+	}
 
-  @Override
-  public double calculateTuitionOrStipend() {
-    double grossTuition = (totalUnits * 2800.0) + 6000.0;
-    tuitionBalance = grossTuition - monthlyStipend;
-    setBalance(tuitionBalance);
-    return tuitionBalance;
-  }
+	@Override
+	public void registerToSystem() {
+		System.out.println("[REG] Teaching Assistant " + getFullName() + " assigned to assist " + getAssignedCourse());
+	}
 
-  @Override
-  public void processPayment(double amount) {
-    if (amount <= 0) {
-        System.out.println("[ERROR] Invalid payment amount.");
-        return;
-    }
+	@Override
+	public double calculateTuitionOrStipend() {
+		double grossTuition = (totalUnits * 2800.0) + 6000.0;
+		tuitionBalance = grossTuition - monthlyStipend;
 
-    tuitionBalance -= amount;
-    setBalance(tuitionBalance);
-    System.out.println("[BILLING] TA Ledger adjusted by PHP " + amount + ". Net Balance: PHP " + tuitionBalance);
-  }
+		if (tuitionBalance < 0) {
+			tuitionBalance = 0;
+		}
+		setBalance(tuitionBalance);
+		return tuitionBalance;
+	}
 
-  @Override
-  public void applyScholarshipOrGrant(double percentage) {
-    if(percentage <0){
-      System.out.println("[ERROR] Invalid stipend");
-      return;
-    }
-    
-    monthlyStipend += (monthlyStipend * percentage);
-    System.out.println("[PAYROLL] Increased TA stipend to PHP " + monthlyStipend);
-  }
+	@Override
+	public void processPayment(double amount) {
+		if (amount <= 0) {
+			System.out.println("[ERROR] Invalid payment amount.");
+			return;
+		}
 
-  @Override
-  public void issueTranscriptOrRecord() {
-    System.out.println("=== TA RECORD: " + getFullName() + " (Assisting: " + getAssignedCourse() + ") ===");
-    System.out.println("Enrolled: " + enrolledCourses + " | Net Ledger: PHP " + tuitionBalance);
-  }
+		if (amount > tuitionBalance) {
+			System.out.println("[ERROR] Payment exceeds remaining balance.");
+			return;
+		}
 
-  @Override
-  public void approveClearance() {
-    if (checkCleared()) {
-      cleared = true;
-      System.out.println("[CLEARANCE] TA " + getFullName() + " cleared.");
-    } else {
-      cleared = false;
-      System.out.println("[CLEARANCE] HOLD: TA owes PHP " + getBalance());
-    }
-  }
-  
-  @Override
-  public void displayRecord() {
-    System.out.println("[TA] " + getId() + " - " + getFullName() + " (Assisting: " + getAssignedCourse() + ")");
-  }
+		tuitionBalance -= amount;
+		setBalance(tuitionBalance);
+		System.out.println("[BILLING] TA Ledger adjusted by PHP " + amount + ". Net Balance: PHP " + tuitionBalance);
+	}
+
+	@Override
+	public void applyScholarshipOrGrant(double percentage) {
+		if (percentage < 0 || percentage > 1) {
+			System.out.println("[ERROR] Invalid stipend increase percentage");
+			return;
+		}
+
+		monthlyStipend += (monthlyStipend * percentage);
+		System.out.println("[PAYROLL] Increased TA stipend to PHP " + monthlyStipend);
+	}
+
+	@Override
+	public void issueTranscriptOrRecord() {
+		System.out.println("=== TA RECORD: " + getFullName() + " (Assisting: " + getAssignedCourse() + ") ===");
+		System.out.println("Enrolled: " + enrolledCourses + " | Net Ledger: PHP " + tuitionBalance);
+	}
+
+	@Override
+	public void approveClearance() {
+		if (checkCleared()) {
+			cleared = true;
+			System.out.println("[CLEARANCE] TA " + getFullName() + " cleared.");
+		} else {
+			cleared = false;
+			System.out.println("[CLEARANCE] HOLD: TA owes PHP " + getBalance());
+		}
+	}
+
+	@Override
+	public void displayRecord() {
+		System.out.println("[TA] " + getId() + " - " + getFullName() + " (Assisting: " + getAssignedCourse() + ")");
+	}
 
 }
