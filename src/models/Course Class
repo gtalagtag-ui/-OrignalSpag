@@ -1,20 +1,14 @@
 class Course {
   private String courseCode;
-  private String courseName;
   private int units;
   
-  public Course(String courseCode, String courseName, int units) {
+  public Course(String courseCode, int units) {
     this.courseCode = courseCode;
-    this.courseName = courseName;
     this.units = units;
   }
 
   public String getCourseCode() {
     return courseCode;
-  }
-
-  public String getCourseName() {
-    return courseName;
   }
 
   public int getUnits() {
@@ -23,6 +17,6 @@ class Course {
 
   @Override
   public String toString() {
-    return courseCode + " - " + courseName + " (" + units + " units)";
+    return courseCode + "(" + units + " units)";
     }
 }
