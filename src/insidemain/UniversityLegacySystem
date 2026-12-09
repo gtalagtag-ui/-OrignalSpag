@@ -6,7 +6,6 @@ public class UniversityLegacySystem {
   private static ArrayList<UniversityEntityOperations>database = new ArrayList<>();
   //private Scanner scanner = new Scanner(System.in);
 
-  public class UniversityLegacySystem (String[] args) {
   //public class UniversityLegacySystem (String[] args) 
   public static void main(String[] args){
     database.add(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
