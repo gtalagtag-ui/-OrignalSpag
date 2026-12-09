@@ -1,9 +1,9 @@
-public class main {
+public class Main {
   private static Scanner scanner = new Scanner(System.in);
   private static ArrayList<UniversityEntityOperations>database = new ArrayList<>();
   //private Scanner scanner = new Scanner(System.in);
 
-  public class main(String[] args) {
+  public class Main(String[] args) {
     database.add(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
     database.add(new GraduateStudent("2026-002", "Juan Dela Cruz", "AI in Distributed Systems"));
     database.add(new InternationalExchangeStudent("2026-003", "Kenji Takahashi", "Tokyo Tech", "ACTIVE"));
@@ -96,7 +96,7 @@ public class main {
             break;
           
             default:
-              System.out.print("[ERROR] Invalid. Please enter a number from 1 to 5.");
+              System.out.println("[ERROR] Invalid. Please enter a number from 1 to 5.");
             break;
           }
   
@@ -117,7 +117,7 @@ public class main {
 
             System.out.print("Units: ");
             //int units = Integer.parseInt(scanner.nextLine());
-            int units = scanner.nextInt(();
+            int units = scanner.nextInt();
             scanner.nextLine();
       
             //if (units <= 0) {    //parang nasa parent class na ni
@@ -162,6 +162,7 @@ public class main {
               double amt = Double.parseDouble(scanner.nextLine());
               entity.processPayment(amt);
             }
+              break;
         }
     
         case "6": {
@@ -212,7 +213,7 @@ public class main {
                 InternationalExchangeStudent exchange = (InternationalExchangeStudent) target;
               
                 System.out.print("New Visa Status: ");
-                exhange.setVisaStatus(scanner.nextLine());
+                exchange.setVisaStatus(scanner.nextLine());
               
                 System.out.println("Updated successfully.");
               } else {
