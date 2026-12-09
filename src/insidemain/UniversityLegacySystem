@@ -4,9 +4,7 @@ import java.util.Scanner;
 public class UniversityLegacySystem {
 	private static Scanner scanner = new Scanner(System.in);
 	private static ArrayList<UniversityEntityOperations>database = new ArrayList<>();
-	//private Scanner scanner = new Scanner(System.in);
 
-	//public class UniversityLegacySystem (String[] args)
 	public static void main(String[] args) {
 		database.add(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
 		database.add(new GraduateStudent("2026-002", "Juan Dela Cruz", "AI in Distributed Systems"));
@@ -70,37 +68,78 @@ public class UniversityLegacySystem {
 				UniversityEntityOperations entity = null;  //to hold five entity objects
 
 				switch(type) {
-				case "1":
+				case "1": {
 					System.out.print("Enter Degree Program: ");
 					String prog = scanner.nextLine();
-					entity = new RegularUndergrad(id, name, prog);
-					break;
 
-				case "2":
+					if (prog.trim().isEmpty()) {
+						System.out.println("[ERROR] Degree program cannot be empty.");
+						break;
+					}
+
+					entity = new RegularUndergrad(id, name, prog.trim());
+					break;
+				}
+
+				case "2": {
 					System.out.print("Enter Thesis Topic: ");
 					String topic = scanner.nextLine();
-					entity = new GraduateStudent(id, name, topic);
-					break;
 
-				case "3":
+					if (topic.trim().isEmpty()) {
+						System.out.println("[ERROR] Thesis topic cannot be empty.");
+						break;
+					}
+
+					entity = new GraduateStudent(id, name, topic.trim());
+					break;
+				}
+
+				case "3": {
 					System.out.print("Enter Home University: ");
 					String uni = scanner.nextLine();
+
+					if (uni.trim().isEmpty()) {
+						System.out.println("[ERROR] Home university cannot be empty.");
+						break;
+					}
+
 					System.out.print("Enter Visa Status (ACTIVE/EXPIRED): ");
 					String visa = scanner.nextLine();
-					entity = new InternationalExchangeStudent(id, name, uni, visa);
-					break;
 
-				case "4":
+					if (!visa.equalsIgnoreCase("ACTIVE") && !visa.equalsIgnoreCase("EXPIRED")) {
+						System.out.println("[ERROR] Enter ACTIVE or EXPIRED only.");
+						break;
+					}
+
+					entity = new InternationalExchangeStudent(id, name, uni.trim(), visa.trim().toUpperCase());
+					break;
+				}
+
+				case "4": {
 					System.out.print("Enter Assigned Course to Assist: ");
 					String course = scanner.nextLine();
-					entity = new TeachingAssistant(id, name, course);
-					break;
 
-				case "5":
+					if (course.trim().isEmpty()) {
+						System.out.println("[ERROR] Assigned course cannot be empty.");
+						break;
+					}
+
+					entity = new TeachingAssistant(id, name, course.trim());
+					break;
+				}
+
+				case "5": {
 					System.out.print("Enter External Organization: ");
 					String org = scanner.nextLine();
-					entity = new ExternalAuditor(id, name, org);
+
+					if (org.trim().isEmpty()) {
+						System.out.println("[ERROR] Organization cannot be empty.");
+						break;
+					}
+
+					entity = new ExternalAuditor(id, name, org.trim());
 					break;
+				}
 
 				default:
 					System.out.println("[ERROR] Invalid. Please enter a number from 1 to 5.");
@@ -124,25 +163,20 @@ public class UniversityLegacySystem {
 
 					if(code.trim().isEmpty()) {
 						System.out.println("[ERROR] Course code cannot be empty");
-						return;
+						break;
 					}
 					code=code.trim();
 
 					System.out.print("Units: ");
-					//int units = Integer.parseInt(scanner.nextLine());
-					int units = scanner.nextInt();
-					scanner.nextLine();
-					int units = Integer.parseInt(scanner.nextLine());
+					String input = scanner.nextLine();
 
+					if (!input.matches("[0-9]+")) {
+						System.out.println("[ERROR] Please enter a valid whole number.");
+						break;
+					}
+
+					int units = Integer.parseInt(input);
 					entity.enrollCourse(code, units);
-
-					//if (units <= 0) {    //parang nasa parent class na ni
-					//System.out.println("[ERROR] Units must be positive.");
-					// break;
-					//}
-
-					entity.enrollCourse(code, units);
-					//}
 				}
 
 				break;
@@ -159,15 +193,20 @@ public class UniversityLegacySystem {
 					if (scanner.nextLine().equalsIgnoreCase("y")) {
 						if (entity instanceof GraduateStudent) {
 							System.out.print("Enter flat research grant in PHP: ");
+						} else if (entity instanceof TeachingAssistant) {
+							System.out.print("Enter stipend increase rate (e.g., 0.20 for 20%): ");
 						} else {
 							System.out.print("Enter discount rate (e.g., 0.20 for 20%): ");
 						}
 
-						double val = Double.parseDouble(scanner.nextLine());
-						if(val<0) {
-							System.out.println("[ERROR] Amount cannot be negative");
+						String input = scanner.nextLine();
+
+						if (!input.matches("[0-9]+(\\.[0-9]+)?")) {
+							System.out.println("[ERROR] Please enter a valid grant/discount amount.");
 							break;
 						}
+
+						double val = Double.parseDouble(input);
 						entity.applyScholarshipOrGrant(val);
 						System.out.println("[ASSESSMENT] Updated Amount: PHP " + entity.calculateTuitionOrStipend());
 					}
@@ -178,17 +217,25 @@ public class UniversityLegacySystem {
 			case "5": {
 				UniversityEntityOperations entity = selectEntity();
 
-				if (entity != null) {
-					System.out.print("Enter Payment Amount (PHP): ");
-					double amt = Double.parseDouble(scanner.nextLine());
-					if(amt<=0) {
-						System.out.println("[ERROR] Amount must be greater than zero");
-						break;
-					}
-					entity.processPayment(amt);
+				System.out.print("Enter Payment Amount (PHP): ");
+				String input = scanner.nextLine();
+
+				if (!input.matches("[0-9]+(\\.[0-9]+)?")) {
+					System.out.println("[ERROR] Please enter a valid payment amount.");
+					break;
 				}
+
+				double amt = Double.parseDouble(input);
+
+				if (amt <= 0) {
+					System.out.println("[ERROR] Amount must be greater than zero.");
+					break;
+				}
+
+				entity.processPayment(amt);
 				break;
 			}
+
 
 			case "6": {
 				UniversityEntityOperations entity = selectEntity();
@@ -223,10 +270,9 @@ public class UniversityLegacySystem {
 						GraduateStudent grad = (GraduateStudent) target;
 
 						System.out.print("New Thesis Topic: ");
-						grad.setThesisTopic(scanner.nextLine());
 
 						String topic=scanner.nextLine();
-						//grad.setThesisTopic(scanner.nextLine());
+
 						if(topic.trim().isEmpty()) {
 							System.out.println("[ERROR] Thesis cannot be empty");
 							break;
@@ -246,14 +292,22 @@ public class UniversityLegacySystem {
 						InternationalExchangeStudent exchange = (InternationalExchangeStudent) target;
 
 						System.out.print("New Visa Status: ");
-						exchange.setVisaStatus(scanner.nextLine());
+						String status = scanner.nextLine();
+
 						if(status.trim().isEmpty()) {
 							System.out.println("[ERROR] Visa status cannot be empty");
 							break;
 						}
+
+						if (!status.equalsIgnoreCase("ACTIVE") && !status.equalsIgnoreCase("EXPIRED")) {
+							System.out.println("[ERROR] Enter ACTIVE or EXPIRED only.");
+							break;
+						}
+
 						exchange.setVisaStatus(status.trim());
 
 						System.out.println("Updated successfully.");
+
 					} else {
 						System.out.println("[ERROR] Selected record is not an Exchange Student.");
 					}
@@ -266,11 +320,14 @@ public class UniversityLegacySystem {
 						TeachingAssistant ta = (TeachingAssistant) target;
 
 						System.out.print("New Monthly Stipend: ");
-						ta.setMonthlyStipend(Double.parseDouble(scanner.nextLine()));
-						if(stipened<0) {
-							System.out.println("[ERROR] Stipened cannot be negative");
+						String input = scanner.nextLine();
+
+						if (!input.matches("[0-9]+(\\.[0-9]+)?")) {
+							System.out.println("[ERROR] Please enter a valid stipend amount.");
 							break;
 						}
+
+						double stipend = Double.parseDouble(input);
 
 						ta.setMonthlyStipend(stipend);
 
@@ -306,6 +363,7 @@ public class UniversityLegacySystem {
 		}
 
 		scanner.close();
+
 	}
 
 	public static UniversityEntityOperations selectEntity() {
@@ -317,7 +375,6 @@ public class UniversityLegacySystem {
 
 		System.out.print("Enter Record Index (0 to " + (database.size() - 1) + "): ");
 
-		int index = Integer.parseInt(scanner.nextLine());
 		String input=scanner.nextLine();
 		if(!input.matches("[0-9]+")) {
 			System.out.println("[ERROR] Please enter a valid number");
@@ -326,12 +383,11 @@ public class UniversityLegacySystem {
 		int index=Integer.parseInt(input);
 
 		if (index < 0 || index >= database.size()) {
-			if (index >= database.size()) {
-				System.out.println("[ERROR] Invalid index.");
-				return null;
-			}
+			System.out.println("[ERROR] Invalid index.");
+			return null;
 
-			return database.get(index);
 		}
+
+		return database.get(index);
 	}
 }
