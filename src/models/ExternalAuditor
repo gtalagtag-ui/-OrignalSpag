@@ -61,7 +61,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
   public void applyScholarshipOrGrant(double percentage) {
     if(percentage<0 || percentage>1){
       System.out.println("[ERROR] Invalid discount");
-      return
+      return;
     }
       flatFeeBalance -= (flatFeeBalance * percentage);
       System.out.println("[BILLING] Corporate partner discount applied.");
