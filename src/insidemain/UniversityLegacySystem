@@ -3,7 +3,8 @@ public class UniversityLegacySystem {
   private static ArrayList<UniversityEntityOperations>database = new ArrayList<>();
   //private Scanner scanner = new Scanner(System.in);
 
-  public class UniversityLegacySystem (String[] args) {
+  //public class UniversityLegacySystem (String[] args) 
+  public static void main(String[] args){
     database.add(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
     database.add(new GraduateStudent("2026-002", "Juan Dela Cruz", "AI in Distributed Systems"));
     database.add(new InternationalExchangeStudent("2026-003", "Kenji Takahashi", "Tokyo Tech", "ACTIVE"));
@@ -56,9 +57,11 @@ public class UniversityLegacySystem {
     
           if (id.trim().isEmpty() || name.trim().isEmpty()) {
             System.out.println("[ERROR] ID and Full Name cannot be empty.");
-  
             break;
           }
+
+          id=id.trim();
+          name=name.trim();
     
           UniversityEntityOperations entity = null;  //to hold five entity objects
     
@@ -115,17 +118,21 @@ public class UniversityLegacySystem {
             System.out.print("Course Code (e.g., IT202): ");
             String code = scanner.nextLine();
 
+          if(code.trim().isEmpty()){
+            System.out.println("[ERROR] Course code cannot be empty");
+            return;
+          }
+          code=code.trim();
+
             System.out.print("Units: ");
-            //int units = Integer.parseInt(scanner.nextLine());
-            int units = scanner.nextInt();
-            scanner.nextLine();
+            int units = Integer.parseInt(scanner.nextLine());
+
+            entity.enrollCourse(code, units);
       
             //if (units <= 0) {    //parang nasa parent class na ni
               //System.out.println("[ERROR] Units must be positive.");
              // break;
-            //}
-  
-            entity.enrollCourse(code, units);
+            //}    
           }
   
           break;
@@ -147,6 +154,10 @@ public class UniversityLegacySystem {
               }
     
               double val = Double.parseDouble(scanner.nextLine());
+              if(val<0){
+                System.out.println("[ERROR] Amount cannot be negative");
+                break;
+              }
               entity.applyScholarshipOrGrant(val);
               System.out.println("[ASSESSMENT] Updated Amount: PHP " + entity.calculateTuitionOrStipend());
             }
@@ -160,6 +171,10 @@ public class UniversityLegacySystem {
             if (entity != null) {
               System.out.print("Enter Payment Amount (PHP): ");
               double amt = Double.parseDouble(scanner.nextLine());
+                if(amt<=0){
+                  System.out.println("[ERROR] Amount must be greater than zero");
+                  break;
+                }
               entity.processPayment(amt);
             }
               break;
@@ -198,8 +213,14 @@ public class UniversityLegacySystem {
                 GraduateStudent grad = (GraduateStudent) target;
               
                 System.out.print("New Thesis Topic: ");
-                grad.setThesisTopic(scanner.nextLine());
-              
+                String topic=scanner.nextLine();
+                //grad.setThesisTopic(scanner.nextLine());
+                if(topic.trim().isEmpty()){
+                  System.out.println("[ERROR] Thesis cannot be empty");
+                  break;
+                }
+                  grad.setThesisTopic(topic.trim());
+      
                 System.out.println("Updated successfully.");
               } else {
                 System.out.println("[ERROR] Selected record is not a Graduate Student.");
@@ -213,7 +234,11 @@ public class UniversityLegacySystem {
                 InternationalExchangeStudent exchange = (InternationalExchangeStudent) target;
               
                 System.out.print("New Visa Status: ");
-                exchange.setVisaStatus(scanner.nextLine());
+                  if(status.trim().isEmpty()){
+                    System.out.println("[ERROR] Visa status cannot be empty");
+                    break;
+                  }
+                exchange.setVisaStatus(status.trim());
               
                 System.out.println("Updated successfully.");
               } else {
@@ -228,7 +253,12 @@ public class UniversityLegacySystem {
                 TeachingAssistant ta = (TeachingAssistant) target;
               
                 System.out.print("New Monthly Stipend: ");
-                ta.setMonthlyStipend(Double.parseDouble(scanner.nextLine()));
+                  if(stipened<0){
+                    System.out.println("[ERROR] Stipened cannot be negative");
+                    break;
+                  }
+
+                ta.setMonthlyStipend(stipend);
               
                 System.out.println("Updated successfully.");
               } else {
@@ -274,9 +304,14 @@ public static UniversityEntityOperations selectEntity() {
   
   System.out.print("Enter Record Index (0 to " + (database.size() - 1) + "): ");
   
-  int index = Integer.parseInt(scanner.nextLine());
+  String input=scanner.nextLine();
+  if(!input.matches("[0-9]+")){
+    System.out.println("[ERROR] Please enter a valid number");
+    return null;
+  }
+    int index=Integer.parseInt(input);
   
-  if (index < 0 || index >= database.size()) {
+  if (index >= database.size()) {
     System.out.println("[ERROR] Invalid index.");
     return null;
   }
