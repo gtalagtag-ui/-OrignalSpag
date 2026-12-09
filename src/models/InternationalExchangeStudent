@@ -36,7 +36,7 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
       double gross = adminFee + foreignStudentSurcharge;
       double newbalance = gross - (foreignStudentSurcharge*discountRate);  //
 
-      set newBalance(newbalance);
+      setBalance(newbalance);
       return getBalance();
   }
 
@@ -53,6 +53,7 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 
   @Override
   public void applyScholarshipOrGrant(double percentage) {
+    if()
       discountRate = percentage;
       System.out.println("[GRANT] Applied partner MOU discount to surcharge.");
   }
@@ -65,7 +66,7 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 
   @Override
   public void approveClearance() {
-      if (!checkCleared() && visaStatus.equalsIgnoreCase("ACTIVE")) {
+      if (checkCleared() && visaStatus.equalsIgnoreCase("ACTIVE")) {
           cleared = true;
           System.out.println("[CLEARANCE] Exchange student cleared for departure/exams.");
       } else {
