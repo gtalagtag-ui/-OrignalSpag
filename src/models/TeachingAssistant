@@ -1,4 +1,4 @@
-public class TeachingAssistant extends UniversityStudent implements UniversityEntityOperations, UniversityEmployee {
+public class TeachingAssistant extends UniversityStudent implements UniversityEntityOperations {
   private String assignedCourse;
   private double tuitionBalance;
   private double monthlyStipend;
