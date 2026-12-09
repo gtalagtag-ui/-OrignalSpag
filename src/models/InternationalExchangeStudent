@@ -21,12 +21,12 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
   }
 
   @Override
-  public void enrollCourse(String courseCode, ArrayList<Course>availableCourses) {
+  public void enrollCourse(String courseCode, int units) {
       if (!visaStatus.equalsIgnoreCase("ACTIVE")) {
           System.out.println("[ERROR] Cannot enroll. Visa is not ACTIVE.");
           return;
       }
-      super.enrollCourse(courseCode, availableCourses);
+      super.enrollCourse(courseCode, units);
   }
 
   @Override
