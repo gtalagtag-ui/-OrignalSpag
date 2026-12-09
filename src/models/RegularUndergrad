@@ -43,12 +43,12 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
   @Override
   public void applyScholarshipOrGrant(double percentage) {
       this.discountRate = percentage;
-      System.out.println("[GRANT] Applied " + (percentage * 100) + "% discount to " + getFullname());
+      System.out.println("[GRANT] Applied " + (percentage * 100) + "% discount to " + getFullName());
   }
 
   @Override
   public void issueTranscriptOrRecord() {
-      System.out.println("=== OFFICIAL RECORD: " + getFullname() + " [" + getId() + "] ===");
+      System.out.println("=== OFFICIAL RECORD: " + getFullName() + " [" + getId() + "] ===");
       System.out.println("Program: " + program + " | Units: " + totalUnits);
       System.out.println("Courses: " + enrolledCourses);
       System.out.println("Current Balance: PHP " + getBalance());
@@ -67,7 +67,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 
   @Override
   public void displayRecord() {
-      System.out.println("[UNDERGRAD] " + getId() + " - " + getFullname() + " (" + program + ")");
+      System.out.println("[UNDERGRAD] " + getId() + " - " + getFullName() + " (" + program + ")");
   }
 
 }
