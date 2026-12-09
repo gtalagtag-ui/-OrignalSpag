@@ -21,8 +21,13 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
   }
 
   @Override
-  public void enrollCourse(String courseCode, ArrayList<Course> availableCourses) {
-      auditedCourses.add(courseCode + " [AUDIT]");
+  public void enrollCourse(String courseCode, int units) {
+      if(auditedCourses.contains(courseCode)){
+        System.out.println("[AUDIT] Course already recorded");
+        return;
+      }
+
+      auditedCourses.add(courseCode);
       System.out.println("[AUDIT] Added " + courseCode + " to audit list.");
   }
 
