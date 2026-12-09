@@ -63,7 +63,7 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 
   @Override
   public void issueTranscriptOrRecord() {
-      System.out.println("=== EXCHANGE RECORD: " + getFullname() + " (" + homeUniversity + ") ===");
+      System.out.println("=== EXCHANGE RECORD: " + getFullName() + " (" + homeUniversity + ") ===");
       System.out.println("Visa: " + visaStatus + " | Courses: " + enrolledCourses + " | Due: PHP " + getBalance());
   }
 
