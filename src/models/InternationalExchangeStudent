@@ -8,11 +8,11 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 		super(id, fullName);
 
 		this.homeUniversity = homeUniversity;
-		this.visaStatus = visaStatus;
+		this.visaStatus = visaStatus.trim().toUpperCase();
 	}
 
 	public void setVisaStatus(String visaStatus) {
-		this.visaStatus = visaStatus;
+		this.visaStatus = visaStatus.trim().toUpperCase();
 	}
 
 	@Override
@@ -36,6 +36,12 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 		double gross = adminFee + foreignStudentSurcharge;
 		double newbalance = gross - (foreignStudentSurcharge*discountRate);  //
 
+		newbalance -= totalPaid;
+
+		if (newbalance < 0) {
+			newbalance = 0;
+		}
+
 		setBalance(newbalance);
 		return getBalance();
 	}
@@ -51,7 +57,7 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 			System.out.println("[ERROR] Payment exceeds remaining balance.");
 			return;
 		}
-
+		totalPaid += amount;
 		setBalance(getBalance() - amount);
 		System.out.println("[BILLING] Foreign wire/cash payment of PHP " + amount + ". Remaining: PHP " + getBalance());
 	}
