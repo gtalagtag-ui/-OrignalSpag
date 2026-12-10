@@ -3,7 +3,7 @@ class Course {
 	private int units;
 
 	public Course(String courseCode, int units) {
-		this.courseCode = courseCode;
+		this.courseCode = courseCode.trim().toUpperCase();
 		this.units = units;
 	}
 
