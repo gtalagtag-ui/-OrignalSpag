@@ -21,10 +21,11 @@ public class UniversityLegacySystem {
 			System.out.println("1. List All Registered Records");
 			System.out.println("2. Register New Person");
 			System.out.println("3. Enroll Course");
-			System.out.println("4. Assess Tuition / Billing & Apply Grant");
-			System.out.println("5. Process Payment");
-			System.out.println("6. View Official Record & Check Clearance");
-			System.out.println("7. Special Administrative Update");
+			System.out.println("4. Drop Course");
+			System.out.println("5. Assess Tuition / Billing & Apply Grant");
+			System.out.println("6. Process Payment");
+			System.out.println("7. View Official Record & Check Clearance");
+			System.out.println("8. Special Administrative Update");
 			System.out.println("0. Exit System");
 			System.out.print("Select option: ");
 
@@ -105,6 +106,7 @@ public class UniversityLegacySystem {
 
 					System.out.print("Enter Visa Status (ACTIVE/EXPIRED): ");
 					String visa = scanner.nextLine();
+					visa = visa.trim();
 
 					if (!visa.equalsIgnoreCase("ACTIVE") && !visa.equalsIgnoreCase("EXPIRED")) {
 						System.out.println("[ERROR] Enter ACTIVE or EXPIRED only.");
@@ -185,6 +187,25 @@ public class UniversityLegacySystem {
 			case "4": {
 				UniversityEntityOperations entity = selectEntity();
 
+				if (entity == null) {
+					break;
+				}
+
+				System.out.print("Enter Course Code to Drop: ");
+				String code = scanner.nextLine();
+
+				if (code.trim().isEmpty()) {
+					System.out.println("[ERROR] Course code cannot be empty.");
+					break;
+				}
+
+				entity.dropCourse(code.trim());
+				break;
+			}
+
+			case "5": {
+				UniversityEntityOperations entity = selectEntity();
+
 				if (entity != null) {
 					double initialDue = entity.calculateTuitionOrStipend();
 					System.out.println("[ASSESSMENT] Initial Computed Amount: PHP " + initialDue);
@@ -214,8 +235,14 @@ public class UniversityLegacySystem {
 				break;
 			}
 
-			case "5": {
+			case "6": {
 				UniversityEntityOperations entity = selectEntity();
+
+				if (entity == null) {
+					break;
+				}
+
+				entity.calculateTuitionOrStipend();
 
 				System.out.print("Enter Payment Amount (PHP): ");
 				String input = scanner.nextLine();
@@ -237,10 +264,11 @@ public class UniversityLegacySystem {
 			}
 
 
-			case "6": {
+			case "7": {
 				UniversityEntityOperations entity = selectEntity();
 
 				if (entity != null) {
+					entity.calculateTuitionOrStipend();
 					entity.issueTranscriptOrRecord();
 					entity.approveClearance();
 				}
@@ -248,7 +276,7 @@ public class UniversityLegacySystem {
 				break;
 			}
 
-			case "7": {
+			case "8": {
 				UniversityEntityOperations target = selectEntity();
 
 				if (target == null) {
@@ -293,6 +321,7 @@ public class UniversityLegacySystem {
 
 						System.out.print("New Visa Status: ");
 						String status = scanner.nextLine();
+						status = status.trim();
 
 						if(status.trim().isEmpty()) {
 							System.out.println("[ERROR] Visa status cannot be empty");
@@ -355,7 +384,7 @@ public class UniversityLegacySystem {
 			}
 
 			default: {
-				System.out.println("[ERROR] Invalid. Please enter a number from 0 to 7.");
+				System.out.println("[ERROR] Invalid. Please enter a number from 0 to 8.");
 				break;
 			}
 
