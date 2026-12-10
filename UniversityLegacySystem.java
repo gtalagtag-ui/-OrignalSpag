@@ -806,6 +806,7 @@ public class UniversityLegacySystem {
 			case "5": {
 				UniversityEntityOperations entity = selectEntity();
 
+				
 				System.out.print("Enter Payment Amount (PHP): ");
 				String input = scanner.nextLine();
 
