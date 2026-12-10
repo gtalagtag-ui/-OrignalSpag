@@ -3,6 +3,7 @@ abstract class UniversityStudent extends UniversityMember {
 	protected int totalUnits = 0;
 
 	private double balance = 0.0;
+	protected double totalPaid = 0.0; //
 
 	public UniversityStudent(String id, String fullName) {   //constructor
 		super(id, fullName);
@@ -47,7 +48,7 @@ abstract class UniversityStudent extends UniversityMember {
 		enrolledCourses.add(newCourse);    //add the course to the student enrolled course
 		totalUnits += units;   //update the students total units
 
-		System.out.println("[ENROLL] Successfully enrolled in " + courseCode);
+		System.out.println("[ENROLL] Successfully enrolled in " + courseCode.toUpperCase());
 	}
 
 	public void dropCourse(String courseCode) {
@@ -58,7 +59,7 @@ abstract class UniversityStudent extends UniversityMember {
 				totalUnits -= course.getUnits();
 				enrolledCourses.remove(i);
 
-				System.out.println("[DROP] Successfully dropped " + courseCode);
+				System.out.println("[DROP] Successfully dropped " + courseCode.toUpperCase());
 				return;
 			}
 		}
