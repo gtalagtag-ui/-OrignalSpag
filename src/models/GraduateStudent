@@ -29,6 +29,8 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
 		double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
 		double newbalance = gross - researchGrant;
 
+		newbalance -= totalPaid;
+
 		if (newbalance < 0) {
 			newbalance = 0;
 		}
@@ -49,6 +51,7 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
 			return;
 		}
 
+		totalPaid += amount;
 		setBalance(getBalance() - amount);  //get current balance and subtract to the amount
 		System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + getBalance());
 	}
