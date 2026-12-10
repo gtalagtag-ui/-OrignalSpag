@@ -537,6 +537,8 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 
 	@Override
 	public void enrollCourse(String courseCode, int units) {
+		courseCode = courseCode.trim().toUpperCase();
+
 		for (String course : auditedCourses) {
 			if (course.equalsIgnoreCase(courseCode)) {
 				System.out.println("[AUDIT] Course already recorded");
@@ -545,7 +547,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 		}
 
 		auditedCourses.add(courseCode);
-		System.out.println("[AUDIT] Added " + courseCode.toUpperCase() + " to audit list.");
+		System.out.println("[AUDIT] Added " + courseCode + " to audit list.");
 	}
 
 	@Override
@@ -587,7 +589,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 			return;
 		}
 
-totalPaid += amount;
+		totalPaid += amount;
 		flatFeeBalance -= amount;
 		System.out.println("[BILLING] Audit fee paid: PHP " + amount + ". Remaining: PHP " + flatFeeBalance);
 	}
@@ -725,6 +727,7 @@ public class UniversityLegacySystem {
 
 					System.out.print("Enter Visa Status (ACTIVE/EXPIRED): ");
 					String visa = scanner.nextLine();
+					visa = visa.trim();
 
 					if (!visa.equalsIgnoreCase("ACTIVE") && !visa.equalsIgnoreCase("EXPIRED")) {
 						System.out.println("[ERROR] Enter ACTIVE or EXPIRED only.");
@@ -860,6 +863,8 @@ public class UniversityLegacySystem {
 					break;
 				}
 
+				entity.calculateTuitionOrStipend();
+
 				System.out.print("Enter Payment Amount (PHP): ");
 				String input = scanner.nextLine();
 
@@ -937,6 +942,7 @@ public class UniversityLegacySystem {
 
 						System.out.print("New Visa Status: ");
 						String status = scanner.nextLine();
+						status = status.trim();
 
 						if(status.trim().isEmpty()) {
 							System.out.println("[ERROR] Visa status cannot be empty");
