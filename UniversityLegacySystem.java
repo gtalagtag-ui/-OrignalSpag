@@ -6,7 +6,7 @@ class Course {
 	private int units;
 
 	public Course(String courseCode, int units) {
-		this.courseCode = courseCode;
+		this.courseCode = courseCode.trim().toUpperCase();
 		this.units = units;
 	}
 
@@ -65,6 +65,7 @@ abstract class UniversityStudent extends UniversityMember {
 	protected int totalUnits = 0;
 
 	private double balance = 0.0;
+	protected double totalPaid = 0.0; //
 
 	public UniversityStudent(String id, String fullName) {   //constructor
 		super(id, fullName);
@@ -109,7 +110,7 @@ abstract class UniversityStudent extends UniversityMember {
 		enrolledCourses.add(newCourse);    //add the course to the student enrolled course
 		totalUnits += units;   //update the students total units
 
-		System.out.println("[ENROLL] Successfully enrolled in " + courseCode);
+		System.out.println("[ENROLL] Successfully enrolled in " + courseCode.toUpperCase());
 	}
 
 	public void dropCourse(String courseCode) {
@@ -120,7 +121,7 @@ abstract class UniversityStudent extends UniversityMember {
 				totalUnits -= course.getUnits();
 				enrolledCourses.remove(i);
 
-				System.out.println("[DROP] Successfully dropped " + courseCode);
+				System.out.println("[DROP] Successfully dropped " + courseCode.toUpperCase());
 				return;
 			}
 		}
@@ -143,7 +144,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 
 	@Override
 	public void registerToSystem() {
-		System.out.println("[REG] Undergrad " + getFullName() + " (" + getId() + ") registered under " + program);
+		System.out.println("[REG] Undergrad " + getFullName() + " (" + getId() + ") registered under " + program.toUpperCase());
 	}
 
 	@Override
@@ -157,6 +158,13 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 		double miscFee = 4500.0;
 		double gross = (totalUnits * ratePerUnit) + miscFee;
 		double newbalance = gross - (gross*discountRate);
+
+		newbalance -= totalPaid;
+
+		if (newbalance < 0) {
+			newbalance = 0;
+		}
+
 		setBalance(newbalance);
 		return getBalance();
 	}
@@ -173,6 +181,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 			return;
 		}
 
+		totalPaid += amount;
 		setBalance(getBalance() - amount);
 		System.out.println("[BILLING] Payment of PHP " + amount + " received. Remaining balance: PHP " + getBalance());
 	}
@@ -210,7 +219,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 
 	@Override
 	public void displayRecord() {
-		System.out.println("[UNDERGRAD] " + getId() + " - " + getFullName() + " (" + program + ")");
+		System.out.println("[UNDERGRAD] " + getId() + " - " + getFullName() + " (" + program.toUpperCase() + ")");
 	}
 
 }
@@ -246,6 +255,8 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
 		double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
 		double newbalance = gross - researchGrant;
 
+		newbalance -= totalPaid;
+
 		if (newbalance < 0) {
 			newbalance = 0;
 		}
@@ -266,6 +277,7 @@ class GraduateStudent extends UniversityStudent implements UniversityEntityOpera
 			return;
 		}
 
+		totalPaid += amount;
 		setBalance(getBalance() - amount);  //get current balance and subtract to the amount
 		System.out.println("[BILLING] Grad payment of PHP " + amount + " received. Remaining: PHP " + getBalance());
 	}
@@ -317,11 +329,11 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 		super(id, fullName);
 
 		this.homeUniversity = homeUniversity;
-		this.visaStatus = visaStatus;
+		this.visaStatus = visaStatus.trim().toUpperCase();
 	}
 
 	public void setVisaStatus(String visaStatus) {
-		this.visaStatus = visaStatus;
+		this.visaStatus = visaStatus.trim().toUpperCase();
 	}
 
 	@Override
@@ -345,6 +357,12 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 		double gross = adminFee + foreignStudentSurcharge;
 		double newbalance = gross - (foreignStudentSurcharge*discountRate);  //
 
+		newbalance -= totalPaid;
+
+		if (newbalance < 0) {
+			newbalance = 0;
+		}
+
 		setBalance(newbalance);
 		return getBalance();
 	}
@@ -360,7 +378,7 @@ class InternationalExchangeStudent extends UniversityStudent implements Universi
 			System.out.println("[ERROR] Payment exceeds remaining balance.");
 			return;
 		}
-
+		totalPaid += amount;
 		setBalance(getBalance() - amount);
 		System.out.println("[BILLING] Foreign wire/cash payment of PHP " + amount + ". Remaining: PHP " + getBalance());
 	}
@@ -431,6 +449,8 @@ class TeachingAssistant extends UniversityStudent implements UniversityEntityOpe
 		double grossTuition = (totalUnits * 2800.0) + 6000.0;
 		tuitionBalance = grossTuition - monthlyStipend;
 
+		tuitionBalance -= totalPaid;
+
 		if (tuitionBalance < 0) {
 			tuitionBalance = 0;
 		}
@@ -449,8 +469,9 @@ class TeachingAssistant extends UniversityStudent implements UniversityEntityOpe
 			System.out.println("[ERROR] Payment exceeds remaining balance.");
 			return;
 		}
-
+		totalPaid += amount;
 		tuitionBalance -= amount;
+
 		setBalance(tuitionBalance);
 		System.out.println("[BILLING] TA Ledger adjusted by PHP " + amount + ". Net Balance: PHP " + tuitionBalance);
 	}
@@ -485,7 +506,7 @@ class TeachingAssistant extends UniversityStudent implements UniversityEntityOpe
 
 	@Override
 	public void displayRecord() {
-		System.out.println("[TA] " + getId() + " - " + getFullName() + " (Assisting: " + getAssignedCourse() + ")");
+		System.out.println("[TA] " + getId() + " - " + getFullName() + " (Assisting: " + getAssignedCourse().toUpperCase() + ")");
 	}
 
 }
@@ -495,6 +516,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 	private ArrayList<String> auditedCourses;
 	private double flatFeeBalance;
 	private double discountRate = 0.0;
+	private double totalPaid = 0.0;
 
 	public ExternalAuditor(String id, String fullName, String organization) {
 		super(id, fullName);
@@ -523,7 +545,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 		}
 
 		auditedCourses.add(courseCode);
-		System.out.println("[AUDIT] Added " + courseCode + " to audit list.");
+		System.out.println("[AUDIT] Added " + courseCode.toUpperCase() + " to audit list.");
 	}
 
 	@Override
@@ -531,7 +553,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 		for (int i = 0; i < auditedCourses.size(); i++) {
 			if (auditedCourses.get(i).equalsIgnoreCase(courseCode)) {
 				auditedCourses.remove(i);
-				System.out.println("[AUDIT] Removed " + courseCode);
+				System.out.println("[AUDIT] Removed " + courseCode.toUpperCase());
 				return;
 			}
 		}
@@ -543,6 +565,13 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 	public double calculateTuitionOrStipend() {
 		double gross = auditedCourses.size() * 2000.0;
 		flatFeeBalance = gross - (gross * discountRate);
+
+		flatFeeBalance -= totalPaid;
+
+		if (flatFeeBalance < 0) {
+			flatFeeBalance = 0;
+		}
+
 		return flatFeeBalance;
 	}
 
@@ -558,6 +587,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 			return;
 		}
 
+totalPaid += amount;
 		flatFeeBalance -= amount;
 		System.out.println("[BILLING] Audit fee paid: PHP " + amount + ". Remaining: PHP " + flatFeeBalance);
 	}
@@ -610,10 +640,11 @@ public class UniversityLegacySystem {
 			System.out.println("1. List All Registered Records");
 			System.out.println("2. Register New Person");
 			System.out.println("3. Enroll Course");
-			System.out.println("4. Assess Tuition / Billing & Apply Grant");
-			System.out.println("5. Process Payment");
-			System.out.println("6. View Official Record & Check Clearance");
-			System.out.println("7. Special Administrative Update");
+			System.out.println("4. Drop Course");
+			System.out.println("5. Assess Tuition / Billing & Apply Grant");
+			System.out.println("6. Process Payment");
+			System.out.println("7. View Official Record & Check Clearance");
+			System.out.println("8. Special Administrative Update");
 			System.out.println("0. Exit System");
 			System.out.print("Select option: ");
 
@@ -774,6 +805,25 @@ public class UniversityLegacySystem {
 			case "4": {
 				UniversityEntityOperations entity = selectEntity();
 
+				if (entity == null) {
+					break;
+				}
+
+				System.out.print("Enter Course Code to Drop: ");
+				String code = scanner.nextLine();
+
+				if (code.trim().isEmpty()) {
+					System.out.println("[ERROR] Course code cannot be empty.");
+					break;
+				}
+
+				entity.dropCourse(code.trim());
+				break;
+			}
+
+			case "5": {
+				UniversityEntityOperations entity = selectEntity();
+
 				if (entity != null) {
 					double initialDue = entity.calculateTuitionOrStipend();
 					System.out.println("[ASSESSMENT] Initial Computed Amount: PHP " + initialDue);
@@ -803,10 +853,13 @@ public class UniversityLegacySystem {
 				break;
 			}
 
-			case "5": {
+			case "6": {
 				UniversityEntityOperations entity = selectEntity();
 
-				
+				if (entity == null) {
+					break;
+				}
+
 				System.out.print("Enter Payment Amount (PHP): ");
 				String input = scanner.nextLine();
 
@@ -827,10 +880,11 @@ public class UniversityLegacySystem {
 			}
 
 
-			case "6": {
+			case "7": {
 				UniversityEntityOperations entity = selectEntity();
 
 				if (entity != null) {
+					entity.calculateTuitionOrStipend();
 					entity.issueTranscriptOrRecord();
 					entity.approveClearance();
 				}
@@ -838,7 +892,7 @@ public class UniversityLegacySystem {
 				break;
 			}
 
-			case "7": {
+			case "8": {
 				UniversityEntityOperations target = selectEntity();
 
 				if (target == null) {
@@ -945,7 +999,7 @@ public class UniversityLegacySystem {
 			}
 
 			default: {
-				System.out.println("[ERROR] Invalid. Please enter a number from 0 to 7.");
+				System.out.println("[ERROR] Invalid. Please enter a number from 0 to 8.");
 				break;
 			}
 
