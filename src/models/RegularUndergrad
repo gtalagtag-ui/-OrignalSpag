@@ -11,7 +11,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 
 	@Override
 	public void registerToSystem() {
-		System.out.println("[REG] Undergrad " + getFullName() + " (" + getId() + ") registered under " + program);
+		System.out.println("[REG] Undergrad " + getFullName() + " (" + getId() + ") registered under " + program.toUpperCase());
 	}
 
 	@Override
@@ -25,6 +25,13 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 		double miscFee = 4500.0;
 		double gross = (totalUnits * ratePerUnit) + miscFee;
 		double newbalance = gross - (gross*discountRate);
+
+		newbalance -= totalPaid;
+
+		if (newbalance < 0) {
+			newbalance = 0;
+		}
+
 		setBalance(newbalance);
 		return getBalance();
 	}
@@ -41,6 +48,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 			return;
 		}
 
+		totalPaid += amount;
 		setBalance(getBalance() - amount);
 		System.out.println("[BILLING] Payment of PHP " + amount + " received. Remaining balance: PHP " + getBalance());
 	}
@@ -78,7 +86,7 @@ class RegularUndergrad extends UniversityStudent implements UniversityEntityOper
 
 	@Override
 	public void displayRecord() {
-		System.out.println("[UNDERGRAD] " + getId() + " - " + getFullName() + " (" + program + ")");
+		System.out.println("[UNDERGRAD] " + getId() + " - " + getFullName() + " (" + program.toUpperCase() + ")");
 	}
 
 }
