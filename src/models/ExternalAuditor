@@ -3,6 +3,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 	private ArrayList<String> auditedCourses;
 	private double flatFeeBalance;
 	private double discountRate = 0.0;
+	private double totalPaid = 0.0;
 
 	public ExternalAuditor(String id, String fullName, String organization) {
 		super(id, fullName);
@@ -23,6 +24,8 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 
 	@Override
 	public void enrollCourse(String courseCode, int units) {
+		courseCode = courseCode.trim().toUpperCase();
+
 		for (String course : auditedCourses) {
 			if (course.equalsIgnoreCase(courseCode)) {
 				System.out.println("[AUDIT] Course already recorded");
@@ -39,7 +42,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 		for (int i = 0; i < auditedCourses.size(); i++) {
 			if (auditedCourses.get(i).equalsIgnoreCase(courseCode)) {
 				auditedCourses.remove(i);
-				System.out.println("[AUDIT] Removed " + courseCode);
+				System.out.println("[AUDIT] Removed " + courseCode.toUpperCase());
 				return;
 			}
 		}
@@ -51,6 +54,13 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 	public double calculateTuitionOrStipend() {
 		double gross = auditedCourses.size() * 2000.0;
 		flatFeeBalance = gross - (gross * discountRate);
+
+		flatFeeBalance -= totalPaid;
+
+		if (flatFeeBalance < 0) {
+			flatFeeBalance = 0;
+		}
+
 		return flatFeeBalance;
 	}
 
@@ -66,6 +76,7 @@ class ExternalAuditor extends UniversityMember implements UniversityEntityOperat
 			return;
 		}
 
+		totalPaid += amount;
 		flatFeeBalance -= amount;
 		System.out.println("[BILLING] Audit fee paid: PHP " + amount + ". Remaining: PHP " + flatFeeBalance);
 	}
